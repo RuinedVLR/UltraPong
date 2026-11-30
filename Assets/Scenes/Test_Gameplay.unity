@@ -377,7 +377,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 971035241167527908, guid: 9c2de3e6a40f53144b9f92f472a1c35f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 612947410}
   m_SourcePrefab: {fileID: 100100000, guid: 9c2de3e6a40f53144b9f92f472a1c35f, type: 3}
 --- !u!1001 &159377363
 PrefabInstance:
@@ -389,7 +392,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 8887700273689205762, guid: 117b099b2dd910942bf9a9d47109f340, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -2.073
+      value: -2
       objectReference: {fileID: 0}
     - target: {fileID: 8887700273689205762, guid: 117b099b2dd910942bf9a9d47109f340, type: 3}
       propertyPath: m_LocalPosition.y
@@ -883,7 +886,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 971035241167527908, guid: 9c2de3e6a40f53144b9f92f472a1c35f, type: 3}
   m_PrefabInstance: {fileID: 112059222}
   m_PrefabAsset: {fileID: 0}
-
 --- !u!4 &612947409 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5494054374121802540, guid: 9c2de3e6a40f53144b9f92f472a1c35f, type: 3}
@@ -928,8 +930,6 @@ MonoBehaviour:
   baseSpeed: 1
   enemyMissChance: 0
   enemyMissScaling: 3
-
-
 --- !u!1001 &618680068
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1022,7 +1022,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fa59b7c634b64a6458d30f638086381d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MatchStart
-  countText: {fileID: 262184412}
+  countTextName: CountdownText
   countFloat: 4
 --- !u!4 &675252305
 Transform:
@@ -1052,8 +1052,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   mapSceneName: Map
+  levelScoreTargets: f4010000e8030000dc050000
   isRalying: 0
   lives: 3
+  score: 0
+  pendingScore: 0
+  currentLevelIndex: 0
 --- !u!1001 &748694967
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1928,7 +1932,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 8887700273689205762, guid: 117b099b2dd910942bf9a9d47109f340, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -2.921
+      value: -3
       objectReference: {fileID: 0}
     - target: {fileID: 8887700273689205762, guid: 117b099b2dd910942bf9a9d47109f340, type: 3}
       propertyPath: m_LocalPosition.y
@@ -2436,7 +2440,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 8887700273689205762, guid: 117b099b2dd910942bf9a9d47109f340, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -2.451
+      value: -2.5
       objectReference: {fileID: 0}
     - target: {fileID: 8887700273689205762, guid: 117b099b2dd910942bf9a9d47109f340, type: 3}
       propertyPath: m_LocalPosition.y
@@ -3400,6 +3404,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: PingPongPaddle_Var1
       objectReference: {fileID: 0}
+    - target: {fileID: 2324191463338255823, guid: 9c2de3e6a40f53144b9f92f472a1c35f, type: 3}
+      propertyPath: m_Size.z
+      value: 0.29495943
+      objectReference: {fileID: 0}
+    - target: {fileID: 2324191463338255823, guid: 9c2de3e6a40f53144b9f92f472a1c35f, type: 3}
+      propertyPath: m_Center.z
+      value: -0.13739938
+      objectReference: {fileID: 0}
     - target: {fileID: 5494054374121802540, guid: 9c2de3e6a40f53144b9f92f472a1c35f, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0
@@ -3447,9 +3459,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 971035241167527908, guid: 9c2de3e6a40f53144b9f92f472a1c35f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1631931465}
-    - targetCorrespondingSourceObject: {fileID: 971035241167527908, guid: 9c2de3e6a40f53144b9f92f472a1c35f, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1631931468}
   m_SourcePrefab: {fileID: 100100000, guid: 9c2de3e6a40f53144b9f92f472a1c35f, type: 3}
 --- !u!4 &1631931464 stripped
 Transform:
@@ -3470,27 +3479,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PaddleTracker
   ball: {fileID: 986447929}
   enemyProjectile: {fileID: 0}
---- !u!65 &1631931468
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1605421469}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.17319515, y: 0.16379726, z: 0.19903708}
-  m_Center: {x: 0.0002142191, y: 0.13682133, z: -0.0894382}
+  baseScoreGain: 100
 --- !u!1 &1646583379
 GameObject:
   m_ObjectHideFlags: 0
@@ -3924,7 +3913,6 @@ RectTransform:
   - {fileID: 1466117464}
   - {fileID: 408420055}
   m_Father: {fileID: 1983693716}
-
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -4200,9 +4188,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b95c4f3d9491c094fb826b2312c00704, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIManager
-  loseCanvas: {fileID: 4815395968359429529}
-  pauseCanvas: {fileID: 1406899107}
+  mainMenuSceneName: MainMenu
+  mapSceneName: Map
+  mainMenuCanvas: {fileID: 0}
+  settingsCanvas: {fileID: 0}
+  continueButton: {fileID: 0}
   hudCanvas: {fileID: 0}
+  livesText: {fileID: 0}
+  scoreText: {fileID: 0}
+  targetScoreText: {fileID: 0}
+  rallyScoreText: {fileID: 0}
+  pauseCanvas: {fileID: 1406899107}
+  loseCanvas: {fileID: 4815395968359429529}
+  winCanvas: {fileID: 0}
+  upgradePanel: {fileID: 0}
+  runResultsCanvas: {fileID: 0}
+  tutorialPanel: {fileID: 0}
   isPaused: 0
 --- !u!4 &1983693716
 Transform:
@@ -4346,6 +4347,11 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 3717337892697729298, guid: 3e831a885fafcc14baeb4a7045ff48df, type: 3}
   m_PrefabInstance: {fileID: 2077717293}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &2095085455 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8887700273689205762, guid: 117b099b2dd910942bf9a9d47109f340, type: 3}
+  m_PrefabInstance: {fileID: 765695023}
   m_PrefabAsset: {fileID: 0}
 --- !u!224 &115262026222546784
 RectTransform:
@@ -4622,11 +4628,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &2095085455 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 8887700273689205762, guid: 117b099b2dd910942bf9a9d47109f340, type: 3}
-  m_PrefabInstance: {fileID: 765695023}
-  m_PrefabAsset: {fileID: 0}
 --- !u!114 &2343719214938285792
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5039,7 +5040,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
-
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
