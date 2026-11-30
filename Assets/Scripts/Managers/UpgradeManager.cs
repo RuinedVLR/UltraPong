@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -44,18 +45,21 @@ public class UpgradeManager : MonoBehaviour
 
     private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
     {
+        // Defer by one frame to guarantee every object in the newly loaded scene (Paddle, Player, ...)
+        // has fully finished its own Awake()/Start() before we reapply upgrades on top of it.
+        StartCoroutine(RebindAndReapplyNextFrame());
+    }
+
+    private IEnumerator RebindAndReapplyNextFrame()
+    {
+        yield return null;
+
         if (!RebindSceneReferences())
-            return; // Not a battle scene (MainMenu, Map, ...) — nothing to do here.
+            yield break; // Not a battle scene (MainMenu, Map, ...) — nothing to do here.
 
         ReapplyAcquiredUpgrades();
     }
 
-    /// <summary>
-    /// Looks for Player/BallManager/Paddle in the just-loaded scene. Returns false (silently)
-    /// if none of them exist — that means this isn't a battle scene at all (MainMenu, Map, etc.),
-    /// which is expected and not an error.
-    /// If some but not all are found, logs a warning — that indicates a misconfigured battle scene.
-    /// </summary>
     private bool RebindSceneReferences()
     {
         player = FindFirstObjectByType<Player>();
@@ -109,18 +113,12 @@ public class UpgradeManager : MonoBehaviour
             effect.Apply(context);
         }
 
-        // Allow duplicates: each entry represents one actual pick, so ReapplyAcquiredUpgrades
-        // can correctly re-stack the upgrade the same number of times across scenes.
         acquiredUpgradeNames.Add(upgrade.name);
 
         if (SaveManager.Instance != null)
             SaveManager.Instance.RecordUpgradeAcquired(upgrade.name);
     }
 
-    /// <summary>
-    /// Re-applies every upgrade acquired so far this run to the current scene's Player/Paddle.
-    /// Needed because those gameplay objects are recreated fresh in every battle scene.
-    /// </summary>
     private void ReapplyAcquiredUpgrades()
     {
         if (database == null)
@@ -142,10 +140,6 @@ public class UpgradeManager : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// Adds a previously saved list of upgrades (by UpgradeData asset name) to the acquired list, e.g. on game load.
-    /// Does not apply effects directly — ReapplyAcquiredUpgrades (called on every battle scene load) handles that.
-    /// </summary>
     public void RestoreUpgrades(List<string> upgradeNames)
     {
         if (upgradeNames == null)
@@ -154,9 +148,6 @@ public class UpgradeManager : MonoBehaviour
         acquiredUpgradeNames.AddRange(upgradeNames);
     }
 
-    /// <summary>
-    /// Clears every acquired upgrade, e.g. when starting a brand new run.
-    /// </summary>
     public void ResetUpgrades()
     {
         acquiredUpgradeNames.Clear();
