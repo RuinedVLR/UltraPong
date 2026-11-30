@@ -271,10 +271,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 2574428741580527651, guid: 928b32fb7994b794187e29938fc0e14e, type: 3}
-      propertyPath: scrollSpeed
-      value: 5000
-      objectReference: {fileID: 0}
     - target: {fileID: 5998794648167427220, guid: 928b32fb7994b794187e29938fc0e14e, type: 3}
       propertyPath: m_Name
       value: MapCanvas
