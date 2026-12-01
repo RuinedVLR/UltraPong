@@ -91,11 +91,19 @@ public class GameManager : MonoBehaviour
         if (SaveManager.Instance != null)
             SaveManager.Instance.DeleteSave();
 
-        SceneManager.LoadScene(mapSceneName);
+        LoadScene(mapSceneName);
+    }
+
+    private static void LoadScene(string sceneName)
+    {
+        if (LoadingScreenManager.Instance != null)
+            LoadingScreenManager.Instance.LoadScene(sceneName);
+        else
+            SceneManager.LoadScene(sceneName);
     }
 
     /// <summary>
-    /// Called on every successful hit over the net. Accumulates into the pending (not-yet-committed)
+    /// Called on every successful hit over the net.
     /// bucket for the current rally and updates the HUD immediately.
     /// </summary>
     public void AddScore(int amount)
@@ -166,7 +174,7 @@ public class GameManager : MonoBehaviour
     public void OnUpgradeChosenContinue()
     {
         currentLevelIndex++;
-        SceneManager.LoadScene(mapSceneName);
+        LoadScene(mapSceneName);
     }
 
     // Called by the Run Results panel's button after defeating a boss

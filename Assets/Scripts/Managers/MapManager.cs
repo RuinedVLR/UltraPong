@@ -152,7 +152,10 @@ namespace Map
 
         public void ReturnToMap(string mapSceneName)
         {
-            SceneManager.LoadScene(mapSceneName);
+            if (LoadingScreenManager.Instance != null)
+                LoadingScreenManager.Instance.LoadScene(mapSceneName);
+            else
+                SceneManager.LoadScene(mapSceneName);
         }
     }
 }

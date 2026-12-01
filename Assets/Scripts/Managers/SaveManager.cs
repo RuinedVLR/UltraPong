@@ -146,9 +146,11 @@ public class SaveManager : MonoBehaviour
         if (!HasSave)
             return;
 
-        if (!string.IsNullOrEmpty(Data.pendingSceneName))
-            SceneManager.LoadScene(Data.pendingSceneName);
+        string sceneToLoad = !string.IsNullOrEmpty(Data.pendingSceneName) ? Data.pendingSceneName : mapSceneName;
+
+        if (LoadingScreenManager.Instance != null)
+            LoadingScreenManager.Instance.LoadScene(sceneToLoad);
         else
-            SceneManager.LoadScene(mapSceneName);
+            SceneManager.LoadScene(sceneToLoad);
     }
 }

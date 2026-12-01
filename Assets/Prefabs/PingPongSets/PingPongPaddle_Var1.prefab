@@ -107,6 +107,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PaddleTracker
   ball: {fileID: 0}
   enemyProjectile: {fileID: 0}
+  baseScoreGain: 100
+  maxTiltAngle: 40
+  tiltSensitivity: 10
+  tiltLerpSpeed: 10
+  idleThreshold: 0.05
+  idleTimeBeforeReturn: 0.15
+  returnDuration: 0.3
+  paddleVisual: {fileID: 5494054374121802540}
+  hitDuration: 0.25
+  hitRotationPunch: {x: -35, y: 0, z: 0}
+  hitPositionPunch: 0.15
+  hitVibrato: 8
+  hitElasticity: 0.8
 --- !u!65 &2324191463338255823
 BoxCollider:
   m_ObjectHideFlags: 0
