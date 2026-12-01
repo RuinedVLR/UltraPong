@@ -14,5 +14,3 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Map.ScenePool
   sceneNames:
   - Boss1
-  - Boss2
-  - Boss3
