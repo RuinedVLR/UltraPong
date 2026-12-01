@@ -289,7 +289,11 @@ public class UIManager : MonoBehaviour
 
     private void StartNewGameAfterTutorial()
     {
-        SceneManager.LoadScene(mapSceneName);
+        if (LoadingScreenManager.Instance != null)
+            LoadingScreenManager.Instance.LoadScene(mapSceneName);
+        else
+            SceneManager.LoadScene(mapSceneName);
+
         SaveManager.Instance.Save();
     }
 
@@ -313,6 +317,10 @@ public class UIManager : MonoBehaviour
     public void BackToMenu()
     {
         Time.timeScale = 1f; // Reset time scale in case it was paused
-        SceneManager.LoadScene(mainMenuSceneName);
+
+        if (LoadingScreenManager.Instance != null)
+            LoadingScreenManager.Instance.LoadScene(mainMenuSceneName);
+        else
+            SceneManager.LoadScene(mainMenuSceneName);
     }
 }

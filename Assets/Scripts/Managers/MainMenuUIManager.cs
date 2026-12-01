@@ -39,7 +39,10 @@ public class MainMenuUIManager : MonoBehaviour
         if (SaveManager.Instance != null)
             SaveManager.Instance.DeleteSave();
 
-        UnityEngine.SceneManagement.SceneManager.LoadScene("Map");
+        if (LoadingScreenManager.Instance != null)
+            LoadingScreenManager.Instance.LoadScene("Map");
+        else
+            UnityEngine.SceneManagement.SceneManager.LoadScene("Map");
 
         SaveManager.Instance.Save();
     }
