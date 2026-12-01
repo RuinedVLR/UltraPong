@@ -3068,6 +3068,10 @@ PrefabInstance:
       value: 'Serves: '
       objectReference: {fileID: 0}
     - target: {fileID: 5741972099742584614, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_text
+      value: 'Serves: '
+      objectReference: {fileID: 0}
+    - target: {fileID: 5741972099742584614, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
       propertyPath: m_fontSize
       value: 72
       objectReference: {fileID: 0}
