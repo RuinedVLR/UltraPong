@@ -180,10 +180,9 @@ public class LoadingScreenManager : MonoBehaviour
             audioManager.StopMusic("FightScene1Music");
             audioManager.PlayMusic("MenuMusic");
         }
-
-
-            // Open: slides back out to the left, off-screen (same side it came in from).
-            yield return Wipe(coveredX, offScreenLeftX);
+        
+        // Open: slides back out to the left, off-screen (same side it came in from).
+        yield return Wipe(coveredX, offScreenLeftX);
 
         SetVisible(false);
         activeRoutine = null;
