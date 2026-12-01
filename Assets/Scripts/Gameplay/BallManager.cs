@@ -21,14 +21,16 @@ public class BallManager : MonoBehaviour
     public bool movingToScreen = false;
     public bool movingToEnemy = false;
 
-
     public Transform enemyPos;
     public GameObject ball;
 
     //speed float could incrimentally increase as rally continues
     public float speed = 1f;
-
     public float baseSpeed;
+
+    [Header("Arc / Bounce")]
+    [Tooltip("How high the ball arcs above a straight line between two points, per leg of its flight.")]
+    [SerializeField] private float arcHeight = 0.2f;
 
     [SerializeField] private int enemyMissChance = 0;
     [SerializeField] private int missedNum;
@@ -40,6 +42,11 @@ public class BallManager : MonoBehaviour
     public event Action OnBallScored;
 
     private MatchStart matchStart;
+
+    private enum BallLeg { None, Player, Enemy, Screen }
+
+    private Coroutine moveCoroutine;
+    private BallLeg currentLeg = BallLeg.None;
 
     void Start()
     {
@@ -61,84 +68,112 @@ public class BallManager : MonoBehaviour
         speed = baseSpeed;
     }
 
-    // Update is called once per frame
     void Update()
     {
-        if (gameManager.isRalying)
+        if (!gameManager.isRalying)
+            return;
+
+        BallLeg desiredLeg = movingToPlayer ? BallLeg.Player
+            : movingToEnemy ? BallLeg.Enemy
+            : movingToScreen ? BallLeg.Screen
+            : BallLeg.None;
+
+        if (desiredLeg == BallLeg.None || desiredLeg == currentLeg)
+            return;
+
+        // Flags changed to a different leg than the one currently animating (e.g. the player just
+        // hit the ball while it was still mid-flight towards the screen) — interrupt and switch immediately.
+        if (moveCoroutine != null)
+            StopCoroutine(moveCoroutine);
+
+        currentLeg = desiredLeg;
+
+        moveCoroutine = desiredLeg switch
         {
-            if (movingToPlayer == true)
-            {
-                MoveTowardsPlayer();
-            }
-            if (movingToEnemy == true)
-            {
-                MoveTowardsEnemy();
-            }
-            if (movingToScreen == true)
-            {
-                MoveTowardsScreen();
-            }
-        }
+            BallLeg.Player => StartCoroutine(PlayerLeg()),
+            BallLeg.Enemy => StartCoroutine(EnemyLeg()),
+            BallLeg.Screen => StartCoroutine(ScreenLeg()),
+            _ => null
+        };
     }
 
-    public void MoveTowardsPlayer()
+    private IEnumerator ArcMove(Vector3 from, Vector3 to, float height)
     {
-        ball.transform.position = Vector3.MoveTowards(ball.transform.position, enemyPoint[selectedPoint].position, speed * Time.deltaTime);
-        //simulates bouncing off table towards player
-        if (Vector3.Distance(ball.transform.position, enemyPoint[selectedPoint].position) <= 0.2f)
+        float distance = Vector3.Distance(from, to);
+        float duration = distance / Mathf.Max(speed, 0.01f);
+        float elapsed = 0f;
+
+        while (elapsed < duration)
         {
-            selectedPoint = UnityEngine.Random.Range(0, screenPoint.Length);
-            movingToPlayer = false;
-            movingToScreen = true;
+            elapsed += Time.deltaTime;
+            float t = Mathf.Clamp01(elapsed / duration);
+
+            Vector3 pos = Vector3.Lerp(from, to, t);
+            pos.y += height * Mathf.Sin(t * Mathf.PI);
+
+            ball.transform.position = pos;
+            yield return null;
         }
 
-    }
-    public void MoveTowardsEnemy()
-    {
-        // moves ball towards point on players side of the table before returning to the enemies position
-        ball.transform.position = Vector3.MoveTowards(ball.transform.position, targetPoint.position, speed * Time.deltaTime);
-        if (Vector3.Distance(ball.transform.position, playerPoint[selectedPoint].position) <= 0.2f)
-        {
-            targetPoint = enemyPos;
-        }
-        if (Vector3.Distance(ball.transform.position, enemyPos.position) <= 0.2f)
-        {
-            roundsGone += 1;
-            enemyMissChance = roundsGone * ((int)speed) / 2;
-            if (enemyMissChance >= 100)
-            {
-                enemyMissChance = 100;
-            }
-            missedNum = UnityEngine.Random.Range(enemyMissChance, 101);
-
-            if (missedNum == enemyMissChance)
-            {
-                // rally win score multi here, start new rally
-                return;
-            }
-            else
-                movingToEnemy = false;
-            movingToScreen = false;
-            movingToPlayer = true;
-            speed += .2f;
-        }
+        ball.transform.position = to;
     }
 
-    public void MoveTowardsScreen()
+    private IEnumerator PlayerLeg()
     {
-        // moves towards screen where player would either hit or miss the ball
-        ball.transform.position = Vector3.MoveTowards(ball.transform.position, screenPoint[selectedPoint].position, speed * Time.deltaTime);
-        if (Vector3.Distance(ball.transform.position, screenPoint[selectedPoint].position) <= 0.2f)
-        {
-            gameManager.lives -= 1;
-            speed = baseSpeed;
-            ball.transform.position = enemyPos.position;
-            movingToEnemy = false;
-            movingToPlayer = false;
-            movingToScreen = false;
+        yield return ArcMove(ball.transform.position, enemyPoint[selectedPoint].position, arcHeight);
 
-            StartCoroutine(EndOfRallyRoutine());
+        selectedPoint = UnityEngine.Random.Range(0, screenPoint.Length);
+        movingToPlayer = false;
+        movingToScreen = true;
+
+        currentLeg = BallLeg.None;
+        moveCoroutine = null;
+    }
+
+    private IEnumerator EnemyLeg()
+    {
+        yield return ArcMove(ball.transform.position, playerPoint[selectedPoint].position, arcHeight);
+        yield return ArcMove(ball.transform.position, enemyPos.position, arcHeight);
+
+        roundsGone += 1;
+        enemyMissChance = roundsGone * ((int)speed) / 2;
+        if (enemyMissChance >= 100)
+        {
+            enemyMissChance = 100;
         }
+        missedNum = UnityEngine.Random.Range(enemyMissChance, 101);
+
+        if (missedNum == enemyMissChance)
+        {
+            // rally win score multi here, start new rally
+            moveCoroutine = null;
+            yield break;
+        }
+
+        movingToEnemy = false;
+        movingToScreen = false;
+        movingToPlayer = true;
+        speed += .2f;
+
+        currentLeg = BallLeg.None;
+        moveCoroutine = null;
+    }
+
+    private IEnumerator ScreenLeg()
+    {
+        yield return ArcMove(ball.transform.position, screenPoint[selectedPoint].position, arcHeight);
+
+        gameManager.lives -= 1;
+        speed = baseSpeed;
+        ball.transform.position = enemyPos.position;
+        movingToEnemy = false;
+        movingToPlayer = false;
+        movingToScreen = false;
+
+        currentLeg = BallLeg.None;
+        moveCoroutine = null;
+
+        StartCoroutine(EndOfRallyRoutine());
     }
 
     private IEnumerator EndOfRallyRoutine()
@@ -166,7 +201,6 @@ public class BallManager : MonoBehaviour
 
     public void OnRallyStart()
     {
-        //placeholder method to start rally 
         selectedPoint = UnityEngine.Random.Range(0, enemyPoint.Length);
         movingToPlayer = true;
     }

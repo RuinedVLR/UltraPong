@@ -1722,6 +1722,7 @@ MonoBehaviour:
   ball: {fileID: 986447929}
   speed: 0
   baseSpeed: 1
+  arcHeight: 0.2
   enemyMissChance: 0
   missedNum: 0
 --- !u!4 &1492489502
