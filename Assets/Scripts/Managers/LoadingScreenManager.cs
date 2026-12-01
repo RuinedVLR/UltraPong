@@ -9,19 +9,13 @@ using UnityEngine.UI;
 /// from off-screen left, loads the requested scene asynchronously while the screen stays
 /// covered for a minimum amount of time, then reveals the new scene by sliding the wipe
 /// back out to the left (the same side it came in from).
-///
-/// Lives in the Bootstrap scene alongside the other persistent managers. Needs:
-/// - A full-screen Canvas (high sort order) that is always on top.
-/// - A full-screen Image (e.g. a decorative border/pattern) whose RectTransform is exactly
-///   as wide as the screen. It gets slid horizontally instead of using Image.fillAmount, so
-///   its artwork/pattern stays undistorted as it wipes across.
-/// </summary>
 public class LoadingScreenManager : MonoBehaviour
 {
     public static LoadingScreenManager Instance { get; private set; }
 
     [SerializeField] private CanvasGroup canvasGroup;
     [SerializeField] private Image wipeImage;
+    [SerializeField] private Image loadingIcon;
 
     [Tooltip("How long the close-slide / open-slide takes, in seconds.")]
     [SerializeField] private float wipeDuration = 0.4f;
@@ -36,12 +30,16 @@ public class LoadingScreenManager : MonoBehaviour
     [Tooltip("Eases the wipe so it starts fast and slows down towards the end.")]
     [SerializeField] private Ease wipeEase = Ease.OutQuad;
 
+    [Tooltip("How long the loading icon takes to fade in/out, in seconds.")]
+    [SerializeField] private float iconFadeDuration = 0.25f;
+
     private RectTransform wipeRect;
     private float coveredX;
     private float offScreenLeftX;
 
     private Coroutine activeRoutine;
     private Tween wipeTween;
+    private Tween iconFadeTween;
 
     private void Awake()
     {
@@ -64,6 +62,12 @@ public class LoadingScreenManager : MonoBehaviour
             SetX(coveredX);
         }
 
+        if (loadingIcon != null)
+        {
+            SetIconAlphaImmediate(0f);
+            loadingIcon.gameObject.SetActive(false);
+        }
+
         SetVisible(true);
     }
 
@@ -75,8 +79,6 @@ public class LoadingScreenManager : MonoBehaviour
 
     private IEnumerator OpenRoutine()
     {
-        // The first scene's own Awake/Start calls can cause the same one-frame hitch as a
-        // scene load, so wait it out here too before opening, just like LoadSceneRoutine does.
         float settleTimer = 0f;
         while (settleTimer < postActivationSettleDuration)
         {
@@ -105,9 +107,13 @@ public class LoadingScreenManager : MonoBehaviour
     private IEnumerator LoadSceneRoutine(string sceneName)
     {
         SetVisible(true);
+        FadeLoadingIcon(false);
 
         // Close: slides in from off-screen left until it fully covers the screen.
         yield return Wipe(offScreenLeftX, coveredX);
+
+        // Screen is now fully covered — safe to fade the loading icon in.
+        FadeLoadingIcon(true);
 
         float coveredTimer = 0f;
 
@@ -138,6 +144,10 @@ public class LoadingScreenManager : MonoBehaviour
             settleTimer += Time.unscaledDeltaTime;
             yield return null;
         }
+
+        // About to start opening — fade the icon out before the wipe reveals the new scene.
+        FadeLoadingIcon(false);
+        yield return new WaitForSecondsRealtime(iconFadeDuration);
 
         // Open: slides back out to the left, off-screen (same side it came in from).
         yield return Wipe(coveredX, offScreenLeftX);
@@ -177,8 +187,58 @@ public class LoadingScreenManager : MonoBehaviour
         canvasGroup.blocksRaycasts = visible;
         canvasGroup.interactable = visible;
     }
+
+    /// <summary>
+    /// Fades the loading icon in or out. Activates the GameObject before fading in,
+    /// and deactivates it once the fade-out completes.
+    /// </summary>
+    private void FadeLoadingIcon(bool visible, bool immediate = false)
+    {
+        if (loadingIcon == null)
+            return;
+
+        iconFadeTween?.Kill();
+
+        if (visible)
+        {
+            loadingIcon.gameObject.SetActive(true);
+
+            if (immediate)
+            {
+                SetIconAlphaImmediate(1f);
+                return;
+            }
+
+            iconFadeTween = loadingIcon
+                .DOFade(1f, iconFadeDuration)
+                .From(0f)
+                .SetUpdate(true);
+        }
+        else
+        {
+            if (immediate)
+            {
+                SetIconAlphaImmediate(0f);
+                loadingIcon.gameObject.SetActive(false);
+                return;
+            }
+
+            iconFadeTween = loadingIcon.DOFade(0f, iconFadeDuration)
+                .SetUpdate(true)
+                .OnComplete(() => loadingIcon.gameObject.SetActive(false));
+        }
+    }
+
+    private void SetIconAlphaImmediate(float alpha)
+    {
+        Color c = loadingIcon.color;
+        c.a = alpha;
+        loadingIcon.color = c;
+    }
+
     private void OnDestroy()
     {
         wipeTween?.Kill();
+        iconFadeTween?.Kill();
     }
 }
