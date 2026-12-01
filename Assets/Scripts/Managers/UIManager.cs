@@ -21,9 +21,9 @@ public class UIManager : MonoBehaviour
     [Header("Battle / HUD")]
     public Canvas hudCanvas;
     [SerializeField] private TextMeshProUGUI livesText;
-    [SerializeField] private TextMeshProUGUI scoreText;
     [SerializeField] private TextMeshProUGUI targetScoreText;
     [SerializeField] private TextMeshProUGUI rallyScoreText;
+    [SerializeField] private TextMeshProUGUI multiplierText;
     [SerializeField] private GameObject pauseCanvas;
     [SerializeField] private GameObject loseCanvas;
     [SerializeField] private GameObject winCanvas;
@@ -41,6 +41,7 @@ public class UIManager : MonoBehaviour
 
     private Coroutine scoreAnimCoroutine;
     private Coroutine rallyScoreAnimCoroutine;
+    private Coroutine multiplierAnimCoroutine;
 
     public bool isPaused;
 
@@ -74,7 +75,7 @@ public class UIManager : MonoBehaviour
     private void Update()
     {
         if (gameManager != null && livesText != null)
-            livesText.text = "Lives: " + gameManager.lives;
+            livesText.text = "Serves: " + gameManager.lives;
 
         if (Keyboard.current == null)
             return;
@@ -127,13 +128,15 @@ public class UIManager : MonoBehaviour
     }
 
     #region Score HUD
+    private int currentScoreTarget;
+
     public void SetScoreTextImmediate(int value)
     {
         if (scoreAnimCoroutine != null)
             StopCoroutine(scoreAnimCoroutine);
 
-        if (scoreText != null)
-            scoreText.text = "Current Score: " + value;
+        if (targetScoreText != null)
+            targetScoreText.text = "Score: " + value + "/" + currentScoreTarget;
     }
 
     public void SetPendingScoreTextImmediate(int value)
@@ -142,13 +145,15 @@ public class UIManager : MonoBehaviour
             StopCoroutine(rallyScoreAnimCoroutine);
 
         if (rallyScoreText != null)
-            rallyScoreText.text = value.ToString();
+            rallyScoreText.text = "Rally: " + value;
     }
 
-    public void SetTargetScoreText(int target)
+    public void SetTargetScoreText(int target, int current)
     {
+        currentScoreTarget = target;
+
         if (targetScoreText != null)
-            targetScoreText.text = "Score To Beat: " + target;
+            targetScoreText.text = "Score: " + current + "/" + target;
     }
 
     public void AnimateScore(int from, int to, float duration)
@@ -156,7 +161,27 @@ public class UIManager : MonoBehaviour
         if (scoreAnimCoroutine != null)
             StopCoroutine(scoreAnimCoroutine);
 
-        scoreAnimCoroutine = StartCoroutine(AnimateTextRoutine(scoreText, "Current Score: ", from, to, duration));
+        scoreAnimCoroutine = StartCoroutine(AnimateScoreRoutine(from, to, duration));
+    }
+
+    private IEnumerator AnimateScoreRoutine(int from, int to, float duration)
+    {
+        float elapsed = 0f;
+
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+            float t = Mathf.Clamp01(elapsed / duration);
+            int current = Mathf.RoundToInt(Mathf.Lerp(from, to, t));
+
+            if (targetScoreText != null)
+                targetScoreText.text = "Score: " + current + "/" + currentScoreTarget;
+
+            yield return null;
+        }
+
+        if (targetScoreText != null)
+            targetScoreText.text = "Score: " + to + "/" + currentScoreTarget;
     }
 
     public void AnimatePendingScore(int from, int to, float duration)
@@ -323,4 +348,50 @@ public class UIManager : MonoBehaviour
         else
             SceneManager.LoadScene(mainMenuSceneName);
     }
+
+    #region Multiplier
+    public void SetMultiplierTextImmediate(float value)
+    {
+        if (multiplierAnimCoroutine != null)
+            StopCoroutine(multiplierAnimCoroutine);
+
+        if (multiplierText != null)
+            multiplierText.text = "Mult: " + FormatMultiplier(value);
+    }
+
+    public void AnimateMultiplier(float from, float to, float duration)
+    {
+        if (multiplierAnimCoroutine != null)
+            StopCoroutine(multiplierAnimCoroutine);
+
+        multiplierAnimCoroutine = StartCoroutine(AnimateMultiplierRoutine(from, to, duration));
+    }
+
+    private IEnumerator AnimateMultiplierRoutine(float from, float to, float duration)
+    {
+        float elapsed = 0f;
+
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+            float t = Mathf.Clamp01(elapsed / duration);
+            float current = Mathf.Lerp(from, to, t);
+
+            if (multiplierText != null)
+                multiplierText.text = FormatMultiplier(current);
+
+            yield return null;
+        }
+
+        if (multiplierText != null)
+            multiplierText.text = FormatMultiplier(to);
+
+        multiplierAnimCoroutine = null;
+    }
+
+    private string FormatMultiplier(float value)
+    {
+        return $"x{value:0.00}";
+    }
+    #endregion
 }

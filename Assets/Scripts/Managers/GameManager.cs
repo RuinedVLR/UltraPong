@@ -13,12 +13,19 @@ public class GameManager : MonoBehaviour
     [Header("Score targets per run level (hardcoded for now)")]
     [SerializeField] private int[] levelScoreTargets = { 500, 1000, 1500 };
 
+    [Header("Rally combo multiplier (resets when a life is lost)")]
+    [Tooltip("Multiplier applied to score gained per hit, indexed by how many successful hits " +
+        "happened so far in the current rally. The last value repeats once the rally goes past the list length.")]
+    [SerializeField] private float[] rallyMultiplierSteps = { 1.0f, 1.05f, 1.1f, 1.2f, 1.4f, 1.6f, 1.9f, 2.3f };
+
     public bool isRalying;
 
     public int lives = 3;
     public int score;
     public int pendingScore;
     public int currentLevelIndex;
+
+    private int rallyHitCount;
 
     private bool isBossBattle;
 
@@ -55,14 +62,16 @@ public class GameManager : MonoBehaviour
         lives = 3;
         score = 0;
         pendingScore = 0;
+        rallyHitCount = 0;
         isRalying = true;
 
         var sceneInfo = FindFirstObjectByType<BattleSceneInfo>();
         isBossBattle = sceneInfo != null && sceneInfo.isBossBattle;
 
         UIManager.Instance.SetScoreTextImmediate(score);
+        UIManager.Instance.SetTargetScoreText(GetCurrentScoreTarget(), score);
         UIManager.Instance.SetPendingScoreTextImmediate(pendingScore);
-        UIManager.Instance.SetTargetScoreText(GetCurrentScoreTarget());
+        UIManager.Instance.SetMultiplierTextImmediate(GetCurrentRallyMultiplier());
 
         StartCoroutine(SubscribeToBallManagerNextFrame());
     }
@@ -83,6 +92,7 @@ public class GameManager : MonoBehaviour
         lives = 3;
         score = 0;
         pendingScore = 0;
+        rallyHitCount = 0;
         currentLevelIndex = 0;
         isRalying = true;
         UIManager.Instance.isPaused = false;
@@ -102,22 +112,39 @@ public class GameManager : MonoBehaviour
             SceneManager.LoadScene(sceneName);
     }
 
+    public float GetCurrentRallyMultiplier()
+    {
+        if (rallyMultiplierSteps == null || rallyMultiplierSteps.Length == 0)
+            return 1f;
+
+        int index = Mathf.Clamp(rallyHitCount, 0, rallyMultiplierSteps.Length - 1);
+        return rallyMultiplierSteps[index];
+    }
+
     /// <summary>
-    /// Called on every successful hit over the net.
-    /// bucket for the current rally and updates the HUD immediately.
+    /// Called on every successful hit over the net. Applies the current rally combo multiplier
+    /// on top of the raw amount, accumulates into the pending (not-yet-committed) bucket for the
+    /// current rally, then advances the combo for the next hit.
     /// </summary>
-    public void AddScore(int amount)
+    public void AddScore(int rawAmount)
     {
         if (!isRalying)
             return;
 
+        float multiplierBeforeHit = GetCurrentRallyMultiplier();
+        int amount = Mathf.RoundToInt(rawAmount * multiplierBeforeHit);
+
         pendingScore += amount;
         UIManager.Instance.AnimatePendingScore(pendingScore - amount, pendingScore, 0.25f);
+
+        rallyHitCount++;
+        float multiplierAfterHit = GetCurrentRallyMultiplier();
+        UIManager.Instance.AnimateMultiplier(multiplierBeforeHit, multiplierAfterHit, 0.25f);
     }
 
     /// <summary>
-    /// Called by BallManager when a life is lost: commits the pending score into the total
-    /// and animates both HUD counters.
+    /// Called by BallManager when a life is lost: commits the pending score into the total,
+    /// animates both HUD counters, and resets the rally combo multiplier back to its base value.
     /// </summary>
     public void CommitPendingScore()
     {
@@ -129,6 +156,10 @@ public class GameManager : MonoBehaviour
 
         UIManager.Instance.AnimateScore(oldScore, score, 1f);
         UIManager.Instance.AnimatePendingScore(oldPending, 0, 0.3f);
+
+        float oldMultiplier = GetCurrentRallyMultiplier();
+        rallyHitCount = 0;
+        UIManager.Instance.AnimateMultiplier(oldMultiplier, GetCurrentRallyMultiplier(), 0.3f);
     }
 
     public bool HasReachedScoreTarget()
