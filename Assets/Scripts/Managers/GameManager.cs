@@ -73,6 +73,7 @@ public class GameManager : MonoBehaviour
         UIManager.Instance.SetScoreTextImmediate(score);
         UIManager.Instance.SetTargetScoreText(GetCurrentScoreTarget(), score);
         UIManager.Instance.SetPendingScoreTextImmediate(pendingScore);
+        UIManager.Instance.SetMultiplierTextImmediate(GetDisplayedMultiplier());
 
         StartCoroutine(SubscribeToBallManagerNextFrame());
         StartCoroutine(RefreshHudAfterUpgradesApplied());
@@ -215,7 +216,7 @@ public class GameManager : MonoBehaviour
 
         if (isBossBattle)
         {
-            // Boss defeated: show final run results and wipe the save — the run is over.
+            // Boss defeated: show final run results and wipe the save ï¿½ the run is over.
             if (SaveManager.Instance != null)
                 SaveManager.Instance.DeleteSave();
 
