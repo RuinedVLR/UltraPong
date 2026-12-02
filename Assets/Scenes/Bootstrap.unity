@@ -271,6 +271,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4315229284988408725, guid: 928b32fb7994b794187e29938fc0e14e, type: 3}
+      propertyPath: m_MatchWidthOrHeight
+      value: 0.5
+      objectReference: {fileID: 0}
     - target: {fileID: 5998794648167427220, guid: 928b32fb7994b794187e29938fc0e14e, type: 3}
       propertyPath: m_Name
       value: MapCanvas
@@ -952,7 +956,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: -115.93202, y: 31.525375}
+  m_AnchoredPosition: {x: -115.93213, y: 31.52539}
   m_SizeDelta: {x: 437.74988, y: 437.6429}
   m_Pivot: {x: 1, y: 0}
 --- !u!95 &801905817

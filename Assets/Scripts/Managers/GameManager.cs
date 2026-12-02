@@ -71,7 +71,7 @@ public class GameManager : MonoBehaviour
         UIManager.Instance.SetScoreTextImmediate(score);
         UIManager.Instance.SetTargetScoreText(GetCurrentScoreTarget(), score);
         UIManager.Instance.SetPendingScoreTextImmediate(pendingScore);
-        UIManager.Instance.SetMultiplierTextImmediate(GetCurrentRallyMultiplier());
+        UIManager.Instance.SetMultiplierTextImmediate(GetDisplayedMultiplier());
 
         StartCoroutine(SubscribeToBallManagerNextFrame());
     }
@@ -122,6 +122,16 @@ public class GameManager : MonoBehaviour
     }
 
     /// <summary>
+    /// The rally combo multiplier plus the permanent bonus granted by upgrades
+    /// (Player.scoreMultiplier above its base value of 1.0), used purely for HUD display.
+    /// </summary>
+    public float GetDisplayedMultiplier()
+    {
+        float playerBonus = Player.Instance != null ? Player.Instance.scoreMultiplier - 1f : 0f;
+        return GetCurrentRallyMultiplier() + playerBonus;
+    }
+
+    /// <summary>
     /// Called on every successful hit over the net. Applies the current rally combo multiplier
     /// on top of the raw amount, accumulates into the pending (not-yet-committed) bucket for the
     /// current rally, then advances the combo for the next hit.
@@ -131,15 +141,16 @@ public class GameManager : MonoBehaviour
         if (!isRalying)
             return;
 
-        float multiplierBeforeHit = GetCurrentRallyMultiplier();
-        int amount = Mathf.RoundToInt(rawAmount * multiplierBeforeHit);
+        float rallyMultiplierBeforeHit = GetCurrentRallyMultiplier();
+        float displayedMultiplierBeforeHit = GetDisplayedMultiplier();
+        int amount = Mathf.RoundToInt(rawAmount * rallyMultiplierBeforeHit);
 
         pendingScore += amount;
         UIManager.Instance.AnimatePendingScore(pendingScore - amount, pendingScore, 0.25f);
 
         rallyHitCount++;
-        float multiplierAfterHit = GetCurrentRallyMultiplier();
-        UIManager.Instance.AnimateMultiplier(multiplierBeforeHit, multiplierAfterHit, 0.25f);
+        float displayedMultiplierAfterHit = GetDisplayedMultiplier();
+        UIManager.Instance.AnimateMultiplier(displayedMultiplierBeforeHit, displayedMultiplierAfterHit, 0.25f);
     }
 
     /// <summary>
@@ -157,9 +168,9 @@ public class GameManager : MonoBehaviour
         UIManager.Instance.AnimateScore(oldScore, score, 1f);
         UIManager.Instance.AnimatePendingScore(oldPending, 0, 0.3f);
 
-        float oldMultiplier = GetCurrentRallyMultiplier();
+        float oldMultiplier = GetDisplayedMultiplier();
         rallyHitCount = 0;
-        UIManager.Instance.AnimateMultiplier(oldMultiplier, GetCurrentRallyMultiplier(), 0.3f);
+        UIManager.Instance.AnimateMultiplier(oldMultiplier, GetDisplayedMultiplier(), 0.3f);
     }
 
     public bool HasReachedScoreTarget()
