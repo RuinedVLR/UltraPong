@@ -79,6 +79,7 @@ public class GameManager : MonoBehaviour
         UIManager.Instance.SetScoreTextImmediate(score);
         UIManager.Instance.SetTargetScoreText(GetCurrentScoreTarget(), score);
         UIManager.Instance.SetPendingScoreTextImmediate(pendingScore);
+        UIManager.Instance.SetMultiplierTextImmediate(GetDisplayedMultiplier());
 
         StartCoroutine(SubscribeToBallManagerNextFrame());
         StartCoroutine(RefreshHudAfterUpgradesApplied());
@@ -225,6 +226,7 @@ public class GameManager : MonoBehaviour
         {
             // Boss defeated: show final run results and wipe the save � the run is over.
             audioManager.PlaySFX("EncounterWin");
+
 
             if (SaveManager.Instance != null)
                 SaveManager.Instance.DeleteSave();
