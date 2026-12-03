@@ -79,7 +79,6 @@ public class GameManager : MonoBehaviour
         UIManager.Instance.SetScoreTextImmediate(score);
         UIManager.Instance.SetTargetScoreText(GetCurrentScoreTarget(), score);
         UIManager.Instance.SetPendingScoreTextImmediate(pendingScore);
-        UIManager.Instance.SetMultiplierTextImmediate(GetDisplayedMultiplier());
 
         StartCoroutine(SubscribeToBallManagerNextFrame());
         StartCoroutine(RefreshHudAfterUpgradesApplied());
