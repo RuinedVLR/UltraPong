@@ -10,6 +10,7 @@ public class EnemyProjectile : MonoBehaviour
     public Transform[] screenPoint;
     public Transform[] enemyScreenPoint;
     public Transform targetPoint;
+    public GameObject[] kugoKeyFrames;
 
     // the currently randomly selected number that correlates to a position in the list
     public int selectedPoint;
@@ -45,6 +46,7 @@ public class EnemyProjectile : MonoBehaviour
         matchStart = GameObject.Find("GameManager").GetComponent<MatchStart>();
 
         speed = baseSpeed;
+        
     }
 
     // Update is called once per frame
@@ -114,6 +116,13 @@ public class EnemyProjectile : MonoBehaviour
             else
             {
                 // have an enemy hit ball keyframe same logic as with above
+
+                for(int i = 0; i < kugoKeyFrames.Length; i++)
+                {
+                    if (kugoKeyFrames[i] == null) continue;
+
+                    kugoKeyFrames[i].SetActive(i == selectedPoint);
+                }
                 movingToEnemy = false;
                 movingToScreen = false;
                 movingToPlayer = true;
