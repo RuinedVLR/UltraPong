@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: db95f87939d81654a8455d17aea45722, type: 3}
   m_Name: SmallPaddle
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
-  UpgradeName: Small Paddle
+  UpgradeName: Smaller Paddle
   Description: Makes your paddle smaller, but increases score mult.
   Icon: {fileID: 0}
   Rarity: 0

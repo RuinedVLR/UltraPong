@@ -3341,7 +3341,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   mapSceneName: Map
-  levelScoreTargets: f4010000e8030000dc050000
+  levelScoreTargets: f4010000d00700004c1d0000
   rallyMultiplierSteps:
   - 1
   - 1
@@ -3357,6 +3357,7 @@ MonoBehaviour:
   score: 0
   pendingScore: 0
   currentLevelIndex: 0
+  serves: 3
 --- !u!114 &2007923515 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3983674244195403236, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
@@ -3618,19 +3619,19 @@ MonoBehaviour:
   raritySettings:
   - Rarity: 0
     Color: {r: 0.38679248, g: 0.38679248, b: 0.38679248, a: 0}
-    Weight: 0
+    Weight: 80
   - Rarity: 1
     Color: {r: 0.050824776, g: 0.5283019, b: 0, a: 0}
-    Weight: 0
+    Weight: 66
   - Rarity: 2
     Color: {r: 0.25943398, g: 0.3768329, b: 1, a: 0}
-    Weight: 0
+    Weight: 45
   - Rarity: 3
     Color: {r: 0.9056604, g: 0, b: 0.7949114, a: 0}
-    Weight: 0
+    Weight: 25
   - Rarity: 4
     Color: {r: 1, g: 0.65579164, b: 0, a: 0}
-    Weight: 0
+    Weight: 10
 --- !u!1 &2124745651
 GameObject:
   m_ObjectHideFlags: 0
