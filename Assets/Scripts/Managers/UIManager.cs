@@ -75,7 +75,7 @@ public class UIManager : MonoBehaviour
     private void Update()
     {
         if (gameManager != null && livesText != null)
-            livesText.text = "Serves: " + gameManager.lives;
+            livesText.text = "Serves: " + gameManager.serves;
 
         if (Keyboard.current == null)
             return;
@@ -314,6 +314,12 @@ public class UIManager : MonoBehaviour
 
     private void StartNewGameAfterTutorial()
     {
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.currentLevelIndex = 0;
+            GameManager.Instance.score = 0;
+        }
+
         if (LoadingScreenManager.Instance != null)
             LoadingScreenManager.Instance.LoadScene(mapSceneName);
         else

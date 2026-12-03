@@ -1713,18 +1713,12 @@ MonoBehaviour:
   - {fileID: 159377364}
   - {fileID: 1256347717}
   - {fileID: 1061028604}
-  targetPoint: {fileID: 0}
-  selectedPoint: 0
-  movingToPlayer: 0
-  movingToScreen: 0
-  movingToEnemy: 0
   enemyPos: {fileID: 5494054374162032762}
   ball: {fileID: 986447929}
+  ballPrefab: {fileID: 986447929}
   speed: 0
   baseSpeed: 1
   arcHeight: 0.2
-  enemyMissChance: 0
-  missedNum: 0
 --- !u!4 &1492489502
 Transform:
   m_ObjectHideFlags: 0
@@ -2647,6 +2641,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Player
   scoreGain: 0
   scoreMultiplier: 1
+  serveBonus: 0
+  comboBonusScore: 0
+  extraBallEnabled: 0
+  extraBallDelay: 1.5
 --- !u!4 &2070611531
 Transform:
   m_ObjectHideFlags: 0

@@ -133,7 +133,7 @@ public class EnemyProjectile : MonoBehaviour
         ball.transform.position = Vector3.MoveTowards(ball.transform.position, screenPoint[selectedPoint].position, speed * Time.deltaTime);
         if(Vector3.Distance(ball.transform.position, screenPoint[selectedPoint].position) <= 0.2f)
         {
-            gameManager.lives -= 1;
+            gameManager.serves -= 1;
             speed = baseSpeed;
             roundsGone = 0;
             enemyMissChance = 0;
