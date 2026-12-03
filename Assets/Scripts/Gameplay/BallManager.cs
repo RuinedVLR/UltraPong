@@ -14,6 +14,7 @@ public class BallManager : MonoBehaviour
     public Transform[] enemyScreenPoint;
     public Transform targetPoint;
     public GameObject[] kugoKeyFrames;
+    public GameObject KugoIdle;
 
     // the currently randomly selected number that correlates to a position in the list
     public int selectedPoint;
@@ -123,7 +124,11 @@ public class BallManager : MonoBehaviour
     private IEnumerator PlayerLeg()
     {
         yield return ArcMove(ball.transform.position, enemyPoint[selectedPoint].position, arcHeight);
-
+        KugoIdle.SetActive(true);
+        foreach (GameObject kugoKeyFrame in kugoKeyFrames)
+        {
+            kugoKeyFrame.SetActive(false);
+        }
         selectedPoint = UnityEngine.Random.Range(0, screenPoint.Length);
         movingToPlayer = false;
         movingToScreen = true;
@@ -157,6 +162,7 @@ public class BallManager : MonoBehaviour
             if (kugoKeyFrames[i] == null) continue;
 
             kugoKeyFrames[i].SetActive(i == selectedPoint);
+            KugoIdle.SetActive(false);
         }
 
         movingToEnemy = false;
