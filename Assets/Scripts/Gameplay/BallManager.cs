@@ -23,6 +23,15 @@ public class BallManager : MonoBehaviour
     public GameObject[] kugoKeyFrames;
     public GameObject KugoIdle;
 
+    // the currently randomly selected number that correlates to a position in the list
+    public int selectedPoint;
+
+    // state bools could probably use a state manager
+    public bool movingToPlayer = false;
+    public bool movingToScreen = false;
+    public bool movingToEnemy = false;
+
+
     public Transform enemyPos;
     public GameObject ball; // the primary ball's visual GameObject (must have a BallInstance component)
     [SerializeField] private GameObject ballPrefab; // used to spawn extra balls
