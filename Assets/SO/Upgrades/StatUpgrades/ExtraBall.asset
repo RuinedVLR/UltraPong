@@ -17,6 +17,7 @@ MonoBehaviour:
   Icon: {fileID: 0}
   Rarity: 4
   Weight: 100
+  IsUnique: 1
   Effects:
   - {fileID: 11400000, guid: 4a1b01e54ef438b4caabb1dbbcebae4d, type: 2}
   - {fileID: 11400000, guid: 6ee49f9379343fe40a0cb73402c1a525, type: 2}

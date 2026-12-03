@@ -175,12 +175,37 @@ public class BallManager : MonoBehaviour
 
         if (instance.IsExtra)
         {
-            // Extra balls simply vanish on a miss: no serve lost, rally keeps going.
+            // Extra balls simply vanish on a miss: no serve lost by itself.
             Destroy(instance.gameObject);
+
+            // If another ball (e.g. the main ball) is still in play, the rally keeps going.
+            if (activeBalls.Count > 0)
+                return;
+
+            // No balls left in play at all - the main ball must have already been missed earlier,
+            // so this costs a serve and ends the rally.
+            CancelExtraBallRoutine();
+            ClearActiveBalls();
+
+            gameManager.serves -= 1;
+            speed = baseSpeed;
+            ball.transform.position = enemyPos.position;
+
+            StartCoroutine(EndOfRallyRoutine());
             return;
         }
 
-        // The main ball was missed — this costs a serve and ends the rally.
+        // The main ball was missed. If another ball (e.g. the extra ball from the "second ball"
+        // upgrade) is still in play, the rally continues regardless of which ball was missed -
+        // only reset the main ball's position so it's ready for when it's needed again.
+        if (activeBalls.Count > 0)
+        {
+            speed = baseSpeed;
+            ball.transform.position = enemyPos.position;
+            return;
+        }
+
+        // No balls left in play at all - this costs a serve and ends the rally.
         CancelExtraBallRoutine();
         ClearActiveBalls();
 

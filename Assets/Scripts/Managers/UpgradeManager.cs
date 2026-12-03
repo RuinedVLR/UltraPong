@@ -148,6 +148,11 @@ public class UpgradeManager : MonoBehaviour
         acquiredUpgradeNames.AddRange(upgradeNames);
     }
 
+    public bool HasAcquired(string upgradeName)
+    {
+        return acquiredUpgradeNames.Contains(upgradeName);
+    }
+
     public void ResetUpgrades()
     {
         acquiredUpgradeNames.Clear();
