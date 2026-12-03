@@ -15,6 +15,8 @@ public class BallManager : MonoBehaviour
     public Transform[] playerPoint;
     public Transform[] screenPoint;
     public Transform[] enemyScreenPoint;
+    public Transform targetPoint;
+
 
     [Header("Kugo 3D model animation")]
     [Tooltip("One pose per playerPoint index; the pose matching the ball's target is shown when the enemy hits.")]
