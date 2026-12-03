@@ -17,6 +17,9 @@ namespace SaveSystem
         public int pendingNodeIndex = -1;
         public string pendingSceneName = "";
 
+        // Which level (score target tier) the player is on within the current run.
+        public int currentLevelIndex;
+
         // Upgrades acquired so far in this run (by UpgradeData.name, the asset name)
         public List<string> acquiredUpgradeNames = new List<string>();
 
