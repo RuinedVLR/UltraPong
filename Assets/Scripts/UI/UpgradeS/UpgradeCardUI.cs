@@ -13,9 +13,9 @@ public class UpgradeCardUI : MonoBehaviour
     [SerializeField] private Image rarityBorder;
 
     private UpgradeData upgrade;
-    private Action onSelected;
+    private Action<UpgradeCardUI> onSelected;
 
-    public void Setup(UpgradeData data, Action onSelected)
+    public void Setup(UpgradeData data, Action<UpgradeCardUI> onSelected)
     {
         upgrade = data;
         this.onSelected = onSelected;
@@ -50,6 +50,6 @@ public class UpgradeCardUI : MonoBehaviour
     public void Select()
     {
         UpgradeManager.Instance.AddUpgrade(upgrade);
-        onSelected?.Invoke();
+        onSelected?.Invoke(this);
     }
 }

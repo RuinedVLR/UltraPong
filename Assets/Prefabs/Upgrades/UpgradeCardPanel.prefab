@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 2852633825565430168}
   - component: {fileID: 6759551752863892023}
   - component: {fileID: 3445628993613453226}
+  - component: {fileID: 7101713226032598453}
   m_Layer: 5
   m_Name: UpgradeCardPanel
   m_TagString: Untagged
@@ -172,6 +173,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!225 &7101713226032598453
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 839271764639570576}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &1319013789080547913
 GameObject:
   m_ObjectHideFlags: 0

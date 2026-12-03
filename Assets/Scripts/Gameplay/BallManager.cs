@@ -1,6 +1,6 @@
 using System;
 using System.Collections;
-using System.Linq;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class BallManager : MonoBehaviour
@@ -12,44 +12,30 @@ public class BallManager : MonoBehaviour
     public Transform[] playerPoint;
     public Transform[] screenPoint;
     public Transform[] enemyScreenPoint;
-    public Transform targetPoint;
+
+    [Header("Kugo 3D model animation")]
+    [Tooltip("One pose per playerPoint index; the pose matching the ball's target is shown when the enemy hits.")]
     public GameObject[] kugoKeyFrames;
     public GameObject KugoIdle;
 
-    // the currently randomly selected number that correlates to a position in the list
-    public int selectedPoint;
-
-    // state bools could probably use a state manager
-    public bool movingToPlayer = false;
-    public bool movingToScreen = false;
-    public bool movingToEnemy = false;
-
     public Transform enemyPos;
-    public GameObject ball;
+    public GameObject ball; // the primary ball's visual GameObject (must have a BallInstance component)
+    [SerializeField] private GameObject ballPrefab; // used to spawn extra balls
 
-    //speed float could incrimentally increase as rally continues
     public float speed = 1f;
     public float baseSpeed;
 
     [Header("Arc / Bounce")]
     [Tooltip("How high the ball arcs above a straight line between two points, per leg of its flight.")]
-    [SerializeField] private float arcHeight = 0.2f;
-
-    [SerializeField] private int enemyMissChance = 0;
-    [SerializeField] private int missedNum;
-
-    private int roundsGone;
-
-    private GameManager gameManager;
+    public float arcHeight = 0.2f;
 
     public event Action OnBallScored;
 
+    private GameManager gameManager;
     private MatchStart matchStart;
 
-    private enum BallLeg { None, Player, Enemy, Screen }
-
-    private Coroutine moveCoroutine;
-    private BallLeg currentLeg = BallLeg.None;
+    private readonly List<BallInstance> activeBalls = new();
+    private Coroutine extraBallRoutine;
 
     void Start()
     {
@@ -71,124 +57,165 @@ public class BallManager : MonoBehaviour
         speed = baseSpeed;
     }
 
-    void Update()
+    public void OnRallyStart()
     {
+        CancelExtraBallRoutine();
+        ClearActiveBalls();
+
+        BallInstance mainBall = SpawnBall(ball, isExtra: false);
+        mainBall.transform.position = enemyPos.position;
+        mainBall.ResetSpeed(baseSpeed);
+        mainBall.BeginServe();
+
+        if (Player.Instance != null && Player.Instance.extraBallEnabled)
+            extraBallRoutine = StartCoroutine(SpawnExtraBallAfterDelay(Player.Instance.extraBallDelay));
+    }
+
+    private IEnumerator SpawnExtraBallAfterDelay(float delay)
+    {
+        yield return new WaitForSeconds(delay);
+
         if (!gameManager.isRalying)
-            return;
+            yield break;
 
-        BallLeg desiredLeg = movingToPlayer ? BallLeg.Player
-            : movingToEnemy ? BallLeg.Enemy
-            : movingToScreen ? BallLeg.Screen
-            : BallLeg.None;
-
-        if (desiredLeg == BallLeg.None || desiredLeg == currentLeg)
-            return;
-
-        // Flags changed to a different leg than the one currently animating (e.g. the player just
-        // hit the ball while it was still mid-flight towards the screen) — interrupt and switch immediately.
-        if (moveCoroutine != null)
-            StopCoroutine(moveCoroutine);
-
-        currentLeg = desiredLeg;
-
-        moveCoroutine = desiredLeg switch
+        if (ballPrefab == null)
         {
-            BallLeg.Player => StartCoroutine(PlayerLeg()),
-            BallLeg.Enemy => StartCoroutine(EnemyLeg()),
-            BallLeg.Screen => StartCoroutine(ScreenLeg()),
-            _ => null
-        };
-    }
-
-    private IEnumerator ArcMove(Vector3 from, Vector3 to, float height)
-    {
-        float distance = Vector3.Distance(from, to);
-        float duration = distance / Mathf.Max(speed, 0.01f);
-        float elapsed = 0f;
-
-        while (elapsed < duration)
-        {
-            elapsed += Time.deltaTime;
-            float t = Mathf.Clamp01(elapsed / duration);
-
-            Vector3 pos = Vector3.Lerp(from, to, t);
-            pos.y += height * Mathf.Sin(t * Mathf.PI);
-
-            ball.transform.position = pos;
-            yield return null;
-        }
-
-        ball.transform.position = to;
-    }
-
-    private IEnumerator PlayerLeg()
-    {
-        yield return ArcMove(ball.transform.position, enemyPoint[selectedPoint].position, arcHeight);
-        KugoIdle.SetActive(true);
-        foreach (GameObject kugoKeyFrame in kugoKeyFrames)
-        {
-            kugoKeyFrame.SetActive(false);
-        }
-        selectedPoint = UnityEngine.Random.Range(0, screenPoint.Length);
-        movingToPlayer = false;
-        movingToScreen = true;
-
-        currentLeg = BallLeg.None;
-        moveCoroutine = null;
-    }
-
-    private IEnumerator EnemyLeg()
-    {
-        yield return ArcMove(ball.transform.position, playerPoint[selectedPoint].position, arcHeight);
-        yield return ArcMove(ball.transform.position, enemyScreenPoint[selectedPoint].position, arcHeight);
-
-        roundsGone += 1;
-        enemyMissChance = roundsGone * ((int)speed) / 2;
-        if (enemyMissChance >= 100)
-        {
-            enemyMissChance = 100;
-        }
-        missedNum = UnityEngine.Random.Range(enemyMissChance, 101);
-
-        if (missedNum == enemyMissChance)
-        {
-            // rally win score multi here, start new rally
-            moveCoroutine = null;
+            Debug.LogWarning("BallManager: extra ball upgrade is active but no ballPrefab is assigned.");
             yield break;
         }
 
-        for (int i = 0; i < kugoKeyFrames.Length; i++)
-        {
-            if (kugoKeyFrames[i] == null) continue;
+        GameObject extraObj = Instantiate(ballPrefab);
+        BallInstance extraBall = SpawnBall(extraObj, isExtra: true);
+        extraBall.transform.position = enemyPos.position;
+        extraBall.ResetSpeed(speed); // match current rally speed so it doesn't feel out of place
+        extraBall.BeginServe();
 
-            kugoKeyFrames[i].SetActive(i == selectedPoint);
-            KugoIdle.SetActive(false);
-        }
-
-        movingToEnemy = false;
-        movingToScreen = false;
-        movingToPlayer = true;
-        speed += .2f;
-
-        currentLeg = BallLeg.None;
-        moveCoroutine = null;
+        extraBallRoutine = null;
     }
 
-    private IEnumerator ScreenLeg()
+    public void ShowKugoIdle()
     {
-        yield return ArcMove(ball.transform.position, screenPoint[selectedPoint].position, arcHeight);
+        if (KugoIdle != null)
+            KugoIdle.SetActive(true);
 
-        gameManager.lives -= 1;
+        if (kugoKeyFrames == null)
+            return;
+
+        foreach (GameObject keyFrame in kugoKeyFrames)
+        {
+            if (keyFrame != null)
+                keyFrame.SetActive(false);
+        }
+    }
+
+    public void ShowKugoKeyFrame(int index)
+    {
+        if (kugoKeyFrames == null)
+            return;
+
+        for (int i = 0; i < kugoKeyFrames.Length; i++)
+        {
+            if (kugoKeyFrames[i] != null)
+                kugoKeyFrames[i].SetActive(i == index);
+        }
+
+        if (KugoIdle != null)
+            KugoIdle.SetActive(false);
+    }
+
+    private BallInstance SpawnBall(GameObject ballObj, bool isExtra)
+    {
+        BallInstance instance = ballObj.GetComponent<BallInstance>();
+        if (instance == null)
+            instance = ballObj.AddComponent<BallInstance>();
+
+        instance.Init(this, isExtra ? speed : baseSpeed, isExtra);
+        instance.OnMissed += HandleBallMissed;
+        instance.OnPlayerHit += HandleEnemyMissed;
+
+        activeBalls.Add(instance);
+        return instance;
+    }
+
+    /// <summary>Called by PaddleTracker: attempts to hit whichever active ball is currently awaiting a swing.</summary>
+    public bool TryHit(BallInstance specificBall = null)
+    {
+        BallInstance target = specificBall;
+
+        if (target == null)
+        {
+            foreach (var b in activeBalls)
+            {
+                if (b.IsAwaitingPlayerHit)
+                {
+                    target = b;
+                    break;
+                }
+            }
+        }
+
+        if (target == null || !target.IsAwaitingPlayerHit)
+            return false;
+
+        target.Hit();
+        return true;
+    }
+
+    private void HandleEnemyMissed(BallInstance instance)
+    {
+        // Enemy failed to return the ball — this counts as the ball being "resolved" successfully.
+        // Nothing special happens here beyond letting it continue its normal flight loop (handled inside BallInstance).
+    }
+
+    private void HandleBallMissed(BallInstance instance)
+    {
+        instance.OnMissed -= HandleBallMissed;
+        instance.OnPlayerHit -= HandleEnemyMissed;
+        activeBalls.Remove(instance);
+
+        if (instance.IsExtra)
+        {
+            // Extra balls simply vanish on a miss: no serve lost, rally keeps going.
+            Destroy(instance.gameObject);
+            return;
+        }
+
+        // The main ball was missed — this costs a serve and ends the rally.
+        CancelExtraBallRoutine();
+        ClearActiveBalls();
+
+        gameManager.serves -= 1;
         speed = baseSpeed;
         ball.transform.position = enemyPos.position;
-        movingToEnemy = false;
-        movingToPlayer = false;
-        movingToScreen = false;
-
-        currentLeg = BallLeg.None;
-        moveCoroutine = null;
 
         StartCoroutine(EndOfRallyRoutine());
+    }
+
+    private void CancelExtraBallRoutine()
+    {
+        if (extraBallRoutine != null)
+        {
+            StopCoroutine(extraBallRoutine);
+            extraBallRoutine = null;
+        }
+    }
+
+    private void ClearActiveBalls()
+    {
+        for (int i = activeBalls.Count - 1; i >= 0; i--)
+        {
+            var b = activeBalls[i];
+            if (b == null)
+                continue;
+
+            b.OnMissed -= HandleBallMissed;
+            b.OnPlayerHit -= HandleEnemyMissed;
+
+            if (b.gameObject != ball)
+                Destroy(b.gameObject);
+        }
+
+        activeBalls.Clear();
     }
 
     private IEnumerator EndOfRallyRoutine()
@@ -201,7 +228,7 @@ public class BallManager : MonoBehaviour
         {
             gameManager.CompleteLevel();
         }
-        else if (gameManager.lives <= 0)
+        else if (gameManager.serves <= 0)
         {
             OnBallScored?.Invoke();
         }
@@ -212,11 +239,5 @@ public class BallManager : MonoBehaviour
             else
                 Debug.LogError("BallManager cannot restart the rally: matchStart reference is missing.");
         }
-    }
-
-    public void OnRallyStart()
-    {
-        selectedPoint = UnityEngine.Random.Range(0, enemyPoint.Length);
-        movingToPlayer = true;
     }
 }
