@@ -25,6 +25,8 @@ public class GameManager : MonoBehaviour
     public int pendingScore;
     public int currentLevelIndex;
 
+    public int serves = 3;
+
     private int rallyHitCount;
 
     private bool isBossBattle;
@@ -59,7 +61,7 @@ public class GameManager : MonoBehaviour
         if (scene.name == mapSceneName)
             return;
 
-        lives = 3;
+        serves = GetBaseServes();
         score = 0;
         pendingScore = 0;
         rallyHitCount = 0;
@@ -89,7 +91,7 @@ public class GameManager : MonoBehaviour
 
     public void RestartGame()
     {
-        lives = 3;
+        serves = GetBaseServes();
         score = 0;
         pendingScore = 0;
         rallyHitCount = 0;
@@ -145,10 +147,17 @@ public class GameManager : MonoBehaviour
         float displayedMultiplierBeforeHit = GetDisplayedMultiplier();
         int amount = Mathf.RoundToInt(rawAmount * rallyMultiplierBeforeHit);
 
+        rallyHitCount++;
+
+        // Upgrade bonus: every 5 consecutive hits within the same rally grants extra points.
+        if (Player.Instance != null && Player.Instance.comboBonusScore > 0 && rallyHitCount % 5 == 0)
+        {
+            amount += Player.Instance.comboBonusScore;
+        }
+
         pendingScore += amount;
         UIManager.Instance.AnimatePendingScore(pendingScore - amount, pendingScore, 0.25f);
 
-        rallyHitCount++;
         float displayedMultiplierAfterHit = GetDisplayedMultiplier();
         UIManager.Instance.AnimateMultiplier(displayedMultiplierBeforeHit, displayedMultiplierAfterHit, 0.25f);
     }
@@ -232,6 +241,12 @@ public class GameManager : MonoBehaviour
         isRalying = false;
         SaveManager.Instance.DeleteSave();
         UIManager.Instance.ShowLoseScreen();
+    }
+
+    public int GetBaseServes()
+    {
+        int bonus = Player.Instance != null ? Player.Instance.serveBonus : 0;
+        return 3 + bonus;
     }
 }
 

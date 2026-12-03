@@ -1,17 +1,15 @@
 using System.Collections;
+using System.Collections.Generic;
 using DG.Tweening;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class PaddleTracker : MonoBehaviour
 {
     private float distanceFromCamera = 0.8f;
-    public GameObject ball;
-    [SerializeField] private BallManager enemyProjectile;
     [SerializeField] private int baseScoreGain = 100;
-    private bool isClickable;
     private bool isOnCooldown;
+
+    private readonly HashSet<BallInstance> ballsInRange = new();
 
     [Header("Tilt Settings")]
     [SerializeField] private float maxTiltAngle = 25f;
@@ -22,7 +20,6 @@ public class PaddleTracker : MonoBehaviour
     [SerializeField] private float returnDuration = 0.3f;
 
     [Header("Hit Animation")]
-    [Tooltip("Child mesh/visual transform. Animated separately so it doesn't fight with the mouse-tracking/tilt logic on this object's own transform.")]
     [SerializeField] private Transform paddleVisual;
     [SerializeField] private float hitDuration = 0.25f;
     [SerializeField] private Vector3 hitRotationPunch = new Vector3(-35f, 0f, 0f);
@@ -36,67 +33,62 @@ public class PaddleTracker : MonoBehaviour
     private bool isReturning;
     private Tween returnTween;
     private DG.Tweening.Sequence hitSequence;
-    private Vector3 visualRestPosition;
-    private Quaternion visualRestRotation;
 
     void Start()
     {
         Cursor.lockState = CursorLockMode.Confined;
         Cursor.visible = false;
 
-        enemyProjectile = FindFirstObjectByType<BallManager>();
-
         baseRotation = transform.localRotation;
         previousMouseWorldPos = transform.position;
-
-        if (paddleVisual != null)
-        {
-            visualRestPosition = paddleVisual.localPosition;
-            visualRestRotation = paddleVisual.localRotation;
-        }
     }
 
-    // Update is called once per frame
     void Update()
     {
-        // paddle tracks mouse position
         Vector3 mouseScreenPos = Input.mousePosition;
-
         mouseScreenPos.z = distanceFromCamera;
 
         Vector3 mouseWorldPos = Camera.main.ScreenToWorldPoint(mouseScreenPos);
-
         transform.position = mouseWorldPos;
 
         UpdateTilt(mouseWorldPos);
 
-        if (isClickable == false && Input.GetMouseButtonDown(0) && isOnCooldown == false)
+        bool hasClickableBall = TryGetClickableBall(out BallInstance clickableBall);
+
+        if (!hasClickableBall && Input.GetMouseButtonDown(0) && !isOnCooldown)
         {
-            //starts cooldown period if swung with no ball in range
             StartCoroutine(ClickCooldown());
             PlayHitAnimation();
         }
-        else if (isClickable == false && Input.GetMouseButtonDown(0) && isOnCooldown == true)
+        else if (!hasClickableBall && Input.GetMouseButtonDown(0) && isOnCooldown)
         {
             Debug.Log("On cooldown!");
-            // have a message display in game or visual to indicate paddle swings on cooldown
         }
-        else if (isClickable == true && enemyProjectile.movingToScreen == true && Input.GetMouseButtonDown(0) && isOnCooldown == false)
+        else if (hasClickableBall && Input.GetMouseButtonDown(0) && !isOnCooldown)
         {
-            // gets new random position on the table player side. the moving to enemy bool triggers the MoveTowardsEnemy method
-            enemyProjectile.selectedPoint = Random.Range(0, enemyProjectile.playerPoint.Length);
-            Debug.Log("clicked");
-            isClickable = false;
-            enemyProjectile.targetPoint = enemyProjectile.playerPoint[enemyProjectile.selectedPoint];
-            enemyProjectile.movingToEnemy = true;
-            enemyProjectile.movingToPlayer = false;
-            enemyProjectile.movingToScreen = false;
-
-            int gained = Mathf.RoundToInt((baseScoreGain + Player.Instance.scoreGain) * Player.Instance.scoreMultiplier);
-            GameManager.Instance.AddScore(gained);
-
-            PlayHitAnimation();
+            if (BallManager.Instance.TryHit(clickableBall))
+            {
+                int gained = Mathf.RoundToInt((baseScoreGain + Player.Instance.scoreGain) * Player.Instance.scoreMultiplier);
+                GameManager.Instance.AddScore(gained);
+                PlayHitAnimation();
+            }
         }
+    }
+
+    private bool TryGetClickableBall(out BallInstance ball)
+    {
+        ball = null;
+
+        foreach (var b in ballsInRange)
+        {
+            if (b != null && b.IsAwaitingPlayerHit)
+            {
+                ball = b;
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private void UpdateTilt(Vector3 currentMouseWorldPos)
@@ -114,8 +106,6 @@ public class PaddleTracker : MonoBehaviour
                 isReturning = false;
             }
 
-            // Tilt the handle towards the direction the cursor is moving.
-            // X movement tilts around the vertical (Y) axis, Y movement tilts around the horizontal (X) axis.
             float tiltY = Mathf.Clamp(delta.x * tiltSensitivity, -maxTiltAngle, maxTiltAngle);
             float tiltX = Mathf.Clamp(-delta.y * tiltSensitivity, -maxTiltAngle, maxTiltAngle);
 
@@ -141,8 +131,6 @@ public class PaddleTracker : MonoBehaviour
         if (paddleVisual == null)
             return;
 
-        // Complete (not just kill) any in-flight punch so paddleVisual settles back to its
-        // pre-punch local transform before we start a new one from "wherever it currently is".
         hitSequence?.Kill(true);
 
         hitSequence = DOTween.Sequence()
@@ -152,32 +140,22 @@ public class PaddleTracker : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-
-        Debug.Log("within range");
-        // checks if ball can be hit
-        isClickable = true;
-
+        BallInstance b = other.GetComponent<BallInstance>();
+        if (b != null)
+            ballsInRange.Add(b);
     }
+
     private void OnTriggerExit(Collider other)
     {
-        // prevents a stale click from the previous rally firing during the next countdown
-        isClickable = false;
-    }
-    private void OnCollisionEnter(Collision collision)
-    {
-
+        BallInstance b = other.GetComponent<BallInstance>();
+        if (b != null)
+            ballsInRange.Remove(b);
     }
 
     private IEnumerator ClickCooldown()
     {
         isOnCooldown = true;
-        yield return new WaitForSeconds(2);
+        yield return new WaitForSeconds(0.3f);
         isOnCooldown = false;
-    }
-
-    private void OnDestroy()
-    {
-        returnTween?.Kill();
-        hitSequence?.Kill();
     }
 }
