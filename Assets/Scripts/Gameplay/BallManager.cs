@@ -11,7 +11,9 @@ public class BallManager : MonoBehaviour
     public Transform[] enemyPoint;
     public Transform[] playerPoint;
     public Transform[] screenPoint;
+    public Transform[] enemyScreenPoint;
     public Transform targetPoint;
+    public GameObject[] kugoKeyFrames;
 
     // the currently randomly selected number that correlates to a position in the list
     public int selectedPoint;
@@ -133,7 +135,7 @@ public class BallManager : MonoBehaviour
     private IEnumerator EnemyLeg()
     {
         yield return ArcMove(ball.transform.position, playerPoint[selectedPoint].position, arcHeight);
-        yield return ArcMove(ball.transform.position, enemyPos.position, arcHeight);
+        yield return ArcMove(ball.transform.position, enemyScreenPoint[selectedPoint].position, arcHeight);
 
         roundsGone += 1;
         enemyMissChance = roundsGone * ((int)speed) / 2;
@@ -148,6 +150,13 @@ public class BallManager : MonoBehaviour
             // rally win score multi here, start new rally
             moveCoroutine = null;
             yield break;
+        }
+
+        for (int i = 0; i < kugoKeyFrames.Length; i++)
+        {
+            if (kugoKeyFrames[i] == null) continue;
+
+            kugoKeyFrames[i].SetActive(i == selectedPoint);
         }
 
         movingToEnemy = false;
