@@ -35,6 +35,7 @@ public class BallManager : MonoBehaviour
     [Tooltip("Fixed flight time (seconds, at base speed) of the ball towards the enemy points, regardless of distance. Scales down as speed increases. 0 = distance-based.")]
     public float enemyLegDuration = 1f;
 
+
     public event Action OnBallScored;
 
     private GameManager gameManager;
@@ -48,6 +49,8 @@ public class BallManager : MonoBehaviour
 
     private Coroutine moveCoroutine;
     private BallLeg currentLeg = BallLeg.None;
+    private readonly List<BallInstance> activeBalls = new();
+    private Coroutine extraBallRoutine;
 
 
     void Start()
@@ -110,6 +113,7 @@ public class BallManager : MonoBehaviour
         extraBallRoutine = null;
 
 
+
     }
 
     public void ShowKugoIdle(BallInstance caller = null)
@@ -119,6 +123,7 @@ public class BallManager : MonoBehaviour
             if (b != null && b != caller && b.CurrentLeg == BallInstance.Leg.Player)
                 return;
         }
+
 
         if (KugoIdle != null)
             KugoIdle.SetActive(true);
@@ -215,6 +220,7 @@ public class BallManager : MonoBehaviour
             gameManager.serves -= 1;
             speed = baseSpeed;
             ball.transform.position = enemyPos.position;
+            audioManager.PlaySFX("BallMiss");
 
             StartCoroutine(EndOfRallyRoutine());
             return;
@@ -231,12 +237,14 @@ public class BallManager : MonoBehaviour
         }
 
         // No balls left in play at all - this costs a serve and ends the rally.
+
         CancelExtraBallRoutine();
         ClearActiveBalls();
 
         gameManager.serves -= 1;
         speed = baseSpeed;
         ball.transform.position = enemyPos.position;
+        audioManager.PlaySFX("BallMiss");
 
 
         StartCoroutine(EndOfRallyRoutine());

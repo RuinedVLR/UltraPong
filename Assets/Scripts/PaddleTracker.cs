@@ -79,7 +79,6 @@ public class PaddleTracker : MonoBehaviour
                 GameManager.Instance.AddScore(gained);
                 PlayHitAnimation();
             }
-
         }
     }
 

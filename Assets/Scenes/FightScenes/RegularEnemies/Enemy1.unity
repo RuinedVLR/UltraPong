@@ -2287,6 +2287,7 @@ MonoBehaviour:
   baseSpeed: 1
   arcHeight: 0.2
   enemyLegDuration: 1
+
 --- !u!4 &1492489502
 Transform:
   m_ObjectHideFlags: 0

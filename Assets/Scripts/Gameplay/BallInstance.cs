@@ -86,6 +86,7 @@ public class BallInstance : MonoBehaviour
         float duration = fixedDuration > 0f
             ? fixedDuration * Mathf.Max(manager.baseSpeed, 0.01f) / Mathf.Max(speed, 0.01f)
             : distance / Mathf.Max(speed, 0.01f);
+
         float elapsed = 0f;
 
         while (elapsed < duration)
@@ -108,6 +109,7 @@ public class BallInstance : MonoBehaviour
         yield return ArcMove(transform.position, manager.enemyPoint[selectedPoint].position, manager.arcHeight, manager.enemyLegDuration);
 
         manager.ShowKugoIdle(this);
+
 
         selectedPoint = UnityEngine.Random.Range(0, manager.screenPoint.Length);
         movingToPlayer = false;
@@ -142,7 +144,9 @@ public class BallInstance : MonoBehaviour
             yield break;
         }
 
-        manager.ShowKugoKeyFrame(selectedPoint);
+        if (!IsExtra)
+            manager.ShowKugoKeyFrame(selectedPoint);
+
 
         movingToEnemy = false;
         movingToScreen = false;
