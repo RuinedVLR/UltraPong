@@ -11,10 +11,15 @@ public class UpgradeSelector : MonoBehaviour
     /// Picks `count` distinct upgrades from the database using weighted random selection,
     /// combining each upgrade's own Weight with its rarity's Weight (from UpgradeManager's
     /// RaritySettings, if available) so legendary upgrades appear less often than common ones.
+    /// Upgrades already acquired that are marked IsUnique are excluded from the pool entirely.
     /// </summary>
     public List<UpgradeData> GetRandomUpgrades(int count = 3)
     {
         var pool = new List<UpgradeData>(database.Upgrades);
+
+        if (UpgradeManager.Instance != null)
+            pool.RemoveAll(u => u.IsUnique && UpgradeManager.Instance.HasAcquired(u.name));
+
         var result = new List<UpgradeData>();
 
         for (int i = 0; i < count && pool.Count > 0; i++)

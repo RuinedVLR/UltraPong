@@ -73,9 +73,9 @@ public class GameManager : MonoBehaviour
         UIManager.Instance.SetScoreTextImmediate(score);
         UIManager.Instance.SetTargetScoreText(GetCurrentScoreTarget(), score);
         UIManager.Instance.SetPendingScoreTextImmediate(pendingScore);
-        UIManager.Instance.SetMultiplierTextImmediate(GetDisplayedMultiplier());
 
         StartCoroutine(SubscribeToBallManagerNextFrame());
+        StartCoroutine(RefreshHudAfterUpgradesApplied());
     }
 
     private IEnumerator SubscribeToBallManagerNextFrame()
@@ -87,6 +87,19 @@ public class GameManager : MonoBehaviour
 
         BallManager.Instance.OnBallScored -= LoseState;
         BallManager.Instance.OnBallScored += LoseState;
+    }
+
+    /// <summary>
+    /// UpgradeManager reapplies acquired upgrades (e.g. Player.scoreMultiplier) one frame after
+    /// scene load, so any HUD value derived from them (the multiplier readout) must wait a couple
+    /// of frames too, otherwise it briefly shows stale/default values until the first hit updates it.
+    /// </summary>
+    private IEnumerator RefreshHudAfterUpgradesApplied()
+    {
+        yield return null;
+        yield return null;
+
+        UIManager.Instance.SetMultiplierTextImmediate(GetDisplayedMultiplier());
     }
 
     public void RestartGame()
