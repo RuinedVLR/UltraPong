@@ -15,26 +15,16 @@ public class BallManager : MonoBehaviour
     public Transform[] playerPoint;
     public Transform[] screenPoint;
     public Transform[] enemyScreenPoint;
-    public Transform targetPoint;
-
 
     [Header("Kugo 3D model animation")]
     [Tooltip("One pose per playerPoint index; the pose matching the ball's target is shown when the enemy hits.")]
     public GameObject[] kugoKeyFrames;
     public GameObject KugoIdle;
 
-    // the currently randomly selected number that correlates to a position in the list
-    public int selectedPoint;
-
-    // state bools could probably use a state manager
-    public bool movingToPlayer = false;
-    public bool movingToScreen = false;
-    public bool movingToEnemy = false;
-
-
     public Transform enemyPos;
     public GameObject ball; // the primary ball's visual GameObject (must have a BallInstance component)
     [SerializeField] private GameObject ballPrefab; // used to spawn extra balls
+
 
     public float speed = 1f;
     public float baseSpeed;
@@ -48,6 +38,7 @@ public class BallManager : MonoBehaviour
 
 
 
+
     public event Action OnBallScored;
 
     private GameManager gameManager;
@@ -57,10 +48,6 @@ public class BallManager : MonoBehaviour
     private Coroutine extraBallRoutine;
     private AudioManager audioManager;
 
-    private enum BallLeg { None, Player, Enemy, Screen }
-
-    private Coroutine moveCoroutine;
-    private BallLeg currentLeg = BallLeg.None;
     private readonly List<BallInstance> activeBalls = new();
     private Coroutine extraBallRoutine;
 
@@ -141,6 +128,7 @@ public class BallManager : MonoBehaviour
         if (KugoIdle != null)
             KugoIdle.SetActive(true);
 
+
         if (kugoKeyFrames == null)
             return;
 
@@ -218,38 +206,23 @@ public class BallManager : MonoBehaviour
 
         if (instance.IsExtra)
         {
-            // Extra balls simply vanish on a miss: no serve lost by itself.
+            // Extra balls vanish on a miss, but the rally continues if another ball is active.
             Destroy(instance.gameObject);
-
-            // If another ball (e.g. the main ball) is still in play, the rally keeps going.
             if (activeBalls.Count > 0)
                 return;
 
-            // No balls left in play at all - the main ball must have already been missed earlier,
-            // so this costs a serve and ends the rally.
-            CancelExtraBallRoutine();
-            ClearActiveBalls();
 
-            gameManager.serves -= 1;
-            speed = baseSpeed;
-            ball.transform.position = enemyPos.position;
-            audioManager.PlaySFX("BallMiss");
-
-            StartCoroutine(EndOfRallyRoutine());
-            return;
         }
-
-        // The main ball was missed. If another ball (e.g. the extra ball from the "second ball"
-        // upgrade) is still in play, the rally continues regardless of which ball was missed -
-        // only reset the main ball's position so it's ready for when it's needed again.
-        if (activeBalls.Count > 0)
+        else if (activeBalls.Count > 0)
         {
+            // Keep the rally going while another ball is active.
             speed = baseSpeed;
             ball.transform.position = enemyPos.position;
             return;
         }
 
-        // No balls left in play at all - this costs a serve and ends the rally.
+        // The last ball was missed, so the rally ends and costs a serve.
+
 
         CancelExtraBallRoutine();
         ClearActiveBalls();
@@ -257,6 +230,7 @@ public class BallManager : MonoBehaviour
         gameManager.serves -= 1;
         speed = baseSpeed;
         ball.transform.position = enemyPos.position;
+        audioManager = FindFirstObjectByType<AudioManager>();
         audioManager.PlaySFX("BallMiss");
 
 

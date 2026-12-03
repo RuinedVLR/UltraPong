@@ -75,6 +75,7 @@ public class PaddleTracker : MonoBehaviour
             if (BallManager.Instance.TryHit(clickableBall))
             {
                 audioManager.PlaySFX("PaddleThwack");
+
                 int gained = Mathf.RoundToInt((baseScoreGain + Player.Instance.scoreGain) * Player.Instance.scoreMultiplier);
                 GameManager.Instance.AddScore(gained);
                 PlayHitAnimation();

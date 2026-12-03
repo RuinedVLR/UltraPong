@@ -88,6 +88,7 @@ public class BallInstance : MonoBehaviour
             : distance / Mathf.Max(speed, 0.01f);
 
 
+
         float elapsed = 0f;
 
         while (elapsed < duration)
@@ -109,7 +110,9 @@ public class BallInstance : MonoBehaviour
     {
         yield return ArcMove(transform.position, manager.enemyPoint[selectedPoint].position, manager.arcHeight, manager.enemyLegDuration);
 
-        manager.ShowKugoIdle(this);
+        if (!IsExtra)
+            manager.ShowKugoIdle(this);
+
 
 
         selectedPoint = UnityEngine.Random.Range(0, manager.screenPoint.Length);
