@@ -2675,6 +2675,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: MultText
       objectReference: {fileID: 0}
+    - target: {fileID: 8331119868329602306, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: launchDistance
+      value: 3000
+      objectReference: {fileID: 0}
     - target: {fileID: 8662590549802799157, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
       propertyPath: m_Name
       value: RallyScore

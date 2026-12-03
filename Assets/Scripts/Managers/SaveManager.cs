@@ -53,6 +53,9 @@ public class SaveManager : MonoBehaviour
         MapManager.Instance.SetProgress(Data.currentNodeIndex, Data.pendingNodeIndex, Data.pendingSceneName);
         UpgradeManager.Instance.RestoreUpgrades(Data.acquiredUpgradeNames);
 
+        if (GameManager.Instance != null)
+            GameManager.Instance.currentLevelIndex = Data.currentLevelIndex;
+
         SubscribeToManagers();
     }
 
@@ -85,6 +88,10 @@ public class SaveManager : MonoBehaviour
         Data.currentNodeIndex = MapManager.Instance.CurrentNodeIndex;
         Data.pendingNodeIndex = nodeIndex;
         Data.pendingSceneName = sceneName;
+
+        if (GameManager.Instance != null)
+            Data.currentLevelIndex = GameManager.Instance.currentLevelIndex;
+
         Save();
     }
 
