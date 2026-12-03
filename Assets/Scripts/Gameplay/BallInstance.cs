@@ -110,9 +110,7 @@ public class BallInstance : MonoBehaviour
     {
         yield return ArcMove(transform.position, manager.enemyPoint[selectedPoint].position, manager.arcHeight, manager.enemyLegDuration);
 
-        if (!IsExtra)
-            manager.ShowKugoIdle(this);
-
+        manager.ShowKugoIdle();
 
 
         selectedPoint = UnityEngine.Random.Range(0, manager.screenPoint.Length);
@@ -148,8 +146,7 @@ public class BallInstance : MonoBehaviour
             yield break;
         }
 
-        if (!IsExtra)
-            manager.ShowKugoKeyFrame(selectedPoint);
+        manager.ShowKugoKeyFrame(selectedPoint);
 
 
         movingToEnemy = false;
