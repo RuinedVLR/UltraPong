@@ -38,7 +38,6 @@ public class BallManager : MonoBehaviour
 
 
 
-
     public event Action OnBallScored;
 
     private GameManager gameManager;
