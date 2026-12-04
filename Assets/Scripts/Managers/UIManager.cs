@@ -29,6 +29,11 @@ public class UIManager : MonoBehaviour
     [SerializeField] private GameObject winCanvas;
     [SerializeField] private UpgradePanel upgradePanel;
 
+    [Header("Ready Banner")]
+    [Tooltip("Image component on the Ready_Banner object. Must have Image Type set to Filled (Horizontal, Origin = Left).")]
+    [SerializeField] private Image readyBannerFill;
+    [SerializeField] private GameObject readyBannerObject;
+
     [Header("Run Results (after defeating a boss)")]
     [SerializeField] private GameObject runResultsCanvas;
     //[SerializeField] private TextMeshProUGUI runResultsScoreText;
@@ -398,6 +403,42 @@ public class UIManager : MonoBehaviour
     private string FormatMultiplier(float value)
     {
         return $"x{value:0.00}";
+    }
+    #endregion
+
+    #region Ready Banner
+    public IEnumerator PlayReadyBanner(float fillInDuration, float holdDuration, float fillOutDuration)
+    {
+        if (readyBannerFill == null)
+            yield break;
+
+        if (readyBannerObject != null)
+            readyBannerObject.SetActive(true);
+
+        readyBannerFill.fillAmount = 0f;
+
+        float elapsed = 0f;
+        while (elapsed < fillInDuration)
+        {
+            elapsed += Time.deltaTime;
+            readyBannerFill.fillAmount = Mathf.Clamp01(elapsed / fillInDuration);
+            yield return null;
+        }
+        readyBannerFill.fillAmount = 1f;
+
+        yield return new WaitForSeconds(holdDuration);
+
+        elapsed = 0f;
+        while (elapsed < fillOutDuration)
+        {
+            elapsed += Time.deltaTime;
+            readyBannerFill.fillAmount = 1f - Mathf.Clamp01(elapsed / fillOutDuration);
+            yield return null;
+        }
+        readyBannerFill.fillAmount = 0f;
+
+        if (readyBannerObject != null)
+            readyBannerObject.SetActive(false);
     }
     #endregion
 }
