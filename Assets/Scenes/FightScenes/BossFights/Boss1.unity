@@ -2552,11 +2552,18 @@ MonoBehaviour:
   - {fileID: 12930177}
   - {fileID: 486340681}
   - {fileID: 454204174}
+  targetPoint: {fileID: 0}
+
   kugoKeyFrames:
   - {fileID: 330941378}
   - {fileID: 1308473439}
   - {fileID: 390648587}
   KugoIdle: {fileID: 1110059194}
+  selectedPoint: 0
+  movingToPlayer: 0
+  movingToScreen: 0
+  movingToEnemy: 0
+
   enemyPos: {fileID: 5494054374162032762}
   ball: {fileID: 986447929}
   ballPrefab: {fileID: 986447929}
