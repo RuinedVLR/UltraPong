@@ -87,6 +87,7 @@ public class BallInstance : MonoBehaviour
             ? fixedDuration * Mathf.Max(manager.baseSpeed, 0.01f) / Mathf.Max(speed, 0.01f)
             : distance / Mathf.Max(speed, 0.01f);
 
+
         float elapsed = 0f;
 
         while (elapsed < duration)

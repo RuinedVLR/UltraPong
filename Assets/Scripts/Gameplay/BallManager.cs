@@ -36,6 +36,7 @@ public class BallManager : MonoBehaviour
     public float enemyLegDuration = 1f;
 
 
+
     public event Action OnBallScored;
 
     private GameManager gameManager;
@@ -123,6 +124,7 @@ public class BallManager : MonoBehaviour
             if (b != null && b != caller && b.CurrentLeg == BallInstance.Leg.Player)
                 return;
         }
+
 
 
         if (KugoIdle != null)
