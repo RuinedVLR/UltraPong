@@ -173,6 +173,13 @@ public class LoadingScreenManager : MonoBehaviour
             audioManager.StopMusic("FightScene1Music");
             audioManager.StopMusic("MenuMusic");
         }
+        else if (sceneName == "MainMenu")
+        {
+            audioManager.StopMusic("BossScene1Music");
+            audioManager.StopMusic("MapMusic");
+            audioManager.StopMusic("FightScene1Music");
+            audioManager.PlayMusic("MenuMusic");
+        }
 
 
             // Open: slides back out to the left, off-screen (same side it came in from).
