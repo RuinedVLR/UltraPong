@@ -14,8 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
   UpgradeName: Pongo-Combo
   Description: Get extra points if you hit the ball 5 times in 1 serve.
-  Icon: {fileID: 0}
+  Icon: {fileID: 162130861, guid: 3ac084707243a3d4b84cd563836e3df0, type: 3}
   Rarity: 0
   Weight: 100
+  IsUnique: 0
   Effects:
   - {fileID: 11400000, guid: c12c79afbbc0eb443bb34544c15d3dde, type: 2}

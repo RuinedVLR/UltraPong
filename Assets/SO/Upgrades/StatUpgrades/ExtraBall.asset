@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
   UpgradeName: Double Trouble
   Description: Add an extra ball to your table, but lower your mult.
-  Icon: {fileID: 0}
+  Icon: {fileID: -426637754, guid: 3ac084707243a3d4b84cd563836e3df0, type: 3}
   Rarity: 4
   Weight: 100
   IsUnique: 1
