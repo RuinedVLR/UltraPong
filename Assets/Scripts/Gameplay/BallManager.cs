@@ -29,6 +29,9 @@ public class BallManager : MonoBehaviour
     [Tooltip("How high the ball arcs above a straight line between two points, per leg of its flight.")]
     public float arcHeight = 0.2f;
 
+    [Tooltip("Fixed flight time (seconds, at base speed) of the ball towards the enemy points, regardless of distance. Scales down as speed increases. 0 = distance-based.")]
+    public float enemyLegDuration = 1f;
+
     public event Action OnBallScored;
 
     private GameManager gameManager;
@@ -93,8 +96,14 @@ public class BallManager : MonoBehaviour
         extraBallRoutine = null;
     }
 
-    public void ShowKugoIdle()
+    public void ShowKugoIdle(BallInstance caller = null)
     {
+        foreach (var b in activeBalls)
+        {
+            if (b != null && b != caller && b.CurrentLeg == BallInstance.Leg.Player)
+                return;
+        }
+
         if (KugoIdle != null)
             KugoIdle.SetActive(true);
 
