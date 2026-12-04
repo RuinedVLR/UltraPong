@@ -14,9 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
   UpgradeName: Smaller Paddle
   Description: Makes your paddle smaller, but increases score mult.
-  Icon: {fileID: 0}
+  Icon: {fileID: -413722453, guid: 3ac084707243a3d4b84cd563836e3df0, type: 3}
   Rarity: 0
   Weight: 100
+  IsUnique: 0
   Effects:
   - {fileID: 11400000, guid: e99bca3e53057eb45bc880e7ac568d70, type: 2}
   - {fileID: 11400000, guid: e43e7d55f16e01d4ca7e29d3e380fc5d, type: 2}
