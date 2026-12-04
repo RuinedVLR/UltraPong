@@ -80,10 +80,12 @@ public class BallInstance : MonoBehaviour
         };
     }
 
-    private IEnumerator ArcMove(Vector3 from, Vector3 to, float height)
+    private IEnumerator ArcMove(Vector3 from, Vector3 to, float height, float fixedDuration = -1f)
     {
         float distance = Vector3.Distance(from, to);
-        float duration = distance / Mathf.Max(speed, 0.01f);
+        float duration = fixedDuration > 0f
+            ? fixedDuration * Mathf.Max(manager.baseSpeed, 0.01f) / Mathf.Max(speed, 0.01f)
+            : distance / Mathf.Max(speed, 0.01f);
         float elapsed = 0f;
 
         while (elapsed < duration)
@@ -103,9 +105,9 @@ public class BallInstance : MonoBehaviour
 
     private IEnumerator PlayerLeg()
     {
-        yield return ArcMove(transform.position, manager.enemyPoint[selectedPoint].position, manager.arcHeight);
+        yield return ArcMove(transform.position, manager.enemyPoint[selectedPoint].position, manager.arcHeight, manager.enemyLegDuration);
 
-        manager.ShowKugoIdle();
+        manager.ShowKugoIdle(this);
 
         selectedPoint = UnityEngine.Random.Range(0, manager.screenPoint.Length);
         movingToPlayer = false;
