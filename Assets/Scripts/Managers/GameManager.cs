@@ -108,8 +108,6 @@ public class GameManager : MonoBehaviour
             SaveManager.Instance.DeleteSave();
 
         LoadScene(mapSceneName);
-        audioManager.PlaySFX("MapOpen");
-        audioManager.PlayMusic("MapMusic");
     }
 
     private static void LoadScene(string sceneName)
