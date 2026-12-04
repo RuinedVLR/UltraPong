@@ -41,6 +41,8 @@ public class LoadingScreenManager : MonoBehaviour
     private Tween wipeTween;
     private Tween iconFadeTween;
 
+    private AudioManager audioManager;
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -75,6 +77,7 @@ public class LoadingScreenManager : MonoBehaviour
     {
         // Game just launched: start fully covered and reveal the first scene.
         activeRoutine = StartCoroutine(OpenRoutine());
+        audioManager = FindFirstObjectByType<AudioManager>();
     }
 
     private IEnumerator OpenRoutine()
@@ -148,7 +151,25 @@ public class LoadingScreenManager : MonoBehaviour
         // About to start opening — fade the icon out before the wipe reveals the new scene.
         FadeLoadingIcon(false);
         yield return new WaitForSecondsRealtime(iconFadeDuration);
-
+        if(sceneName == "Map")
+        {
+            audioManager.PlaySFX("MapOpen");
+            audioManager.PlayMusic("MapMusic");
+            audioManager.StopMusic("FightScene1Music");
+            audioManager.StopMusic("BossScene1Music");
+        }
+        else if (sceneName == "Enemy1")
+        {
+            audioManager.PlayMusic("FightScene1Music");
+            audioManager.StopMusic("MapMusic");
+            audioManager.StopMusic("BossScene1Music");
+        }
+        else if (sceneName == "Boss1")
+        {
+            audioManager.PlayMusic("BossScene1Music");
+            audioManager.StopMusic("MapMusic");
+            audioManager.StopMusic("FightScene1Music");
+        }
         // Open: slides back out to the left, off-screen (same side it came in from).
         yield return Wipe(coveredX, offScreenLeftX);
 

@@ -7,6 +7,9 @@ public class PaddleTracker : MonoBehaviour
 {
     private float distanceFromCamera = 0.8f;
     [SerializeField] private int baseScoreGain = 100;
+
+    private AudioManager audioManager;
+
     private bool isOnCooldown;
 
     private readonly HashSet<BallInstance> ballsInRange = new();
@@ -39,6 +42,9 @@ public class PaddleTracker : MonoBehaviour
         Cursor.lockState = CursorLockMode.Confined;
         Cursor.visible = false;
 
+        audioManager = FindFirstObjectByType<AudioManager>();
+
+
         baseRotation = transform.localRotation;
         previousMouseWorldPos = transform.position;
     }
@@ -68,10 +74,12 @@ public class PaddleTracker : MonoBehaviour
         {
             if (BallManager.Instance.TryHit(clickableBall))
             {
+                audioManager.PlaySFX("PaddleThwack");
                 int gained = Mathf.RoundToInt((baseScoreGain + Player.Instance.scoreGain) * Player.Instance.scoreMultiplier);
                 GameManager.Instance.AddScore(gained);
                 PlayHitAnimation();
             }
+
         }
     }
 

@@ -43,6 +43,7 @@ public class UIManager : MonoBehaviour
     [SerializeField] private TutorialPanel tutorialPanel;
 
     private GameManager gameManager;
+    private AudioManager audioManager;
 
     private Coroutine scoreAnimCoroutine;
     private Coroutine rallyScoreAnimCoroutine;
@@ -75,6 +76,7 @@ public class UIManager : MonoBehaviour
     private void Start()
     {
         HandleSceneLoaded(SceneManager.GetActiveScene(), LoadSceneMode.Single);
+        audioManager = FindFirstObjectByType<AudioManager>();
     }
 
     private void Update()
@@ -329,7 +331,6 @@ public class UIManager : MonoBehaviour
             LoadingScreenManager.Instance.LoadScene(mapSceneName);
         else
             SceneManager.LoadScene(mapSceneName);
-
         SaveManager.Instance.Save();
     }
 
@@ -337,6 +338,7 @@ public class UIManager : MonoBehaviour
     {
         if (SaveManager.Instance != null && SaveManager.Instance.HasSave)
             SaveManager.Instance.ContinueGame(mapSceneName);
+
     }
 
     public void QuitGame()
