@@ -316,6 +316,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MatchStart
   countTextName: CountdownText
+  fillInDuration: 0.3
+  holdDuration: 2
+  fillOutDuration: 0.3
   countFloat: 4
 --- !u!4 &156014261
 Transform:
@@ -2283,6 +2286,7 @@ MonoBehaviour:
   speed: 0
   baseSpeed: 1
   arcHeight: 0.2
+  enemyLegDuration: 1
 --- !u!4 &1492489502
 Transform:
   m_ObjectHideFlags: 0
