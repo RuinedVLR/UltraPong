@@ -1482,7 +1482,7 @@ MonoBehaviour:
     playOnAwake: 0
     source: {fileID: 0}
   - name: MapSelect
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: 80f20c89ca122a34fb9fabc14a6bdc99, type: 3}
     volume: 1
     pitch: 1
     loop: 0
@@ -1496,8 +1496,8 @@ MonoBehaviour:
     playOnAwake: 0
     source: {fileID: 0}
   - name: BallBounce
-    clip: {fileID: 8300000, guid: 2e9d073ac7d8df246a7300b14d534fce, type: 3}
-    volume: 1
+    clip: {fileID: 8300000, guid: 3ac45564086f17a42ae3dafd9d7f838e, type: 3}
+    volume: 0.5
     pitch: 1
     loop: 0
     playOnAwake: 0
@@ -1517,7 +1517,7 @@ MonoBehaviour:
     playOnAwake: 0
     source: {fileID: 0}
   - name: EncounterLost
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: 26daba786e989a5479b005aea96b1dff, type: 3}
     volume: 1
     pitch: 1
     loop: 0
@@ -1535,6 +1535,13 @@ MonoBehaviour:
     volume: 1
     pitch: 1
     loop: 0
+    playOnAwake: 0
+    source: {fileID: 0}
+  - name: MenuMusic
+    clip: {fileID: 8300000, guid: 1cb108fcc048e5445ae4fb06e95c3598, type: 3}
+    volume: 0.568
+    pitch: 1
+    loop: 1
     playOnAwake: 0
     source: {fileID: 0}
 --- !u!4 &1103860373

@@ -224,6 +224,8 @@ public class GameManager : MonoBehaviour
         if (isBossBattle)
         {
             // Boss defeated: show final run results and wipe the save � the run is over.
+            audioManager.PlaySFX("EncounterWin");
+
             if (SaveManager.Instance != null)
                 SaveManager.Instance.DeleteSave();
 
@@ -231,6 +233,7 @@ public class GameManager : MonoBehaviour
         }
         else
         {
+            audioManager.PlaySFX("EncounterWin");
             UIManager.Instance.ShowWinScreen();
         }
     }
@@ -238,6 +241,7 @@ public class GameManager : MonoBehaviour
     // Called by the normal Win panel's "Continue" button
     public void OnWinContinue()
     {
+        
         UIManager.Instance.HideWinScreen();
         UIManager.Instance.ShowUpgradeSelection();
     }
@@ -260,6 +264,7 @@ public class GameManager : MonoBehaviour
     private void LoseState()
     {
         isRalying = false;
+        audioManager.PlaySFX("EncounterLost");
         SaveManager.Instance.DeleteSave();
         UIManager.Instance.ShowLoseScreen();
     }
