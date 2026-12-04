@@ -63,6 +63,7 @@ public class AudioManager : MonoBehaviour
         s.source.Play();
     }
 
+
     public void StopSFX(string name)
     {
         SoundClass s = Array.Find(sounds, sound => sound.name == name);
@@ -78,6 +79,7 @@ public class AudioManager : MonoBehaviour
 
 
     public void PlayMusic(string name)
+
     {
         SoundClass s = Array.Find(sounds, sound => sound.name == name);
 
@@ -91,6 +93,7 @@ public class AudioManager : MonoBehaviour
     }
 
     public void StopMusic(string name)
+
     {
         SoundClass s = Array.Find(sounds, sound => sound.name == name);
 

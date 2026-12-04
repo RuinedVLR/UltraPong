@@ -1563,6 +1563,7 @@ MonoBehaviour:
     loop: 0
     playOnAwake: 1
     source: {fileID: 0}
+
 --- !u!4 &1103860373
 Transform:
   m_ObjectHideFlags: 0
