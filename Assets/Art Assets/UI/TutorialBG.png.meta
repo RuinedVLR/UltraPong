@@ -153,6 +153,28 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: TutorialBG_2
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 513
+        width: 220
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b35b56cd3006d749abb47921203e4d8
+      internalID: -1272669367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -171,6 +193,7 @@ TextureImporter:
     nameFileIdTable:
       TutorialBG_0: 11020007
       TutorialBG_1: 1950025067
+      TutorialBG_2: -1272669367
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
