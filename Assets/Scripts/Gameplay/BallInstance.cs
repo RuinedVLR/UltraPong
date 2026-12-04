@@ -99,6 +99,10 @@ public class BallInstance : MonoBehaviour
             pos.y += height * Mathf.Sin(t * Mathf.PI);
 
             transform.position = pos;
+
+            if (Vector3.Distance(manager.ball.transform.position, manager.playerPoint[selectedPoint].position) <= 0.1f)
+                manager.audioManager.PlaySFXRandomPitch("BallBounce", UnityEngine.Random.Range(0.9f, 1.2f));
+
             yield return null;
         }
 
@@ -111,6 +115,8 @@ public class BallInstance : MonoBehaviour
 
         manager.ShowKugoIdle(this);
 
+        manager.audioManager.PlaySFXRandomPitch("BallBounce", UnityEngine.Random.Range(0.9f, 1.2f));
+
 
         selectedPoint = UnityEngine.Random.Range(0, manager.screenPoint.Length);
         movingToPlayer = false;
@@ -122,6 +128,7 @@ public class BallInstance : MonoBehaviour
 
     private IEnumerator EnemyLeg()
     {
+
         yield return ArcMove(transform.position, manager.playerPoint[selectedPoint].position, manager.arcHeight);
 
         Vector3 returnPoint = selectedPoint < manager.enemyScreenPoint.Length
@@ -147,7 +154,7 @@ public class BallInstance : MonoBehaviour
 
         manager.ShowKugoKeyFrame(selectedPoint);
 
-
+        manager.audioManager.PlaySFX("PaddleThwackEnemy");
         movingToEnemy = false;
         movingToScreen = false;
         movingToPlayer = true;

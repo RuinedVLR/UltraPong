@@ -43,9 +43,8 @@ public class BallManager : MonoBehaviour
     private GameManager gameManager;
     private MatchStart matchStart;
 
-    private readonly List<BallInstance> activeBalls = new();
-    private Coroutine extraBallRoutine;
-    private AudioManager audioManager;
+    public AudioManager audioManager;
+
 
     private readonly List<BallInstance> activeBalls = new();
     private Coroutine extraBallRoutine;

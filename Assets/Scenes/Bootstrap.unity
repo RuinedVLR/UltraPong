@@ -1488,7 +1488,6 @@ MonoBehaviour:
     source: {fileID: 0}
   - name: PaddleThwack
     clip: {fileID: 8300000, guid: 1baca875aeb9dc749a61e691006bd1c9, type: 3}
-
     volume: 1
     pitch: 1
     loop: 0
@@ -1496,7 +1495,6 @@ MonoBehaviour:
     source: {fileID: 0}
   - name: MapSelect
     clip: {fileID: 8300000, guid: 80f20c89ca122a34fb9fabc14a6bdc99, type: 3}
-
     volume: 1
     pitch: 1
     loop: 0
@@ -1504,22 +1502,20 @@ MonoBehaviour:
     source: {fileID: 0}
   - name: MapMusic
     clip: {fileID: 8300000, guid: 2b29fbdeaf729ec4a93e6efa306b05c6, type: 3}
-    volume: 1
+    volume: 0.2
     pitch: 1
-    loop: 1
+    loop: 0
     playOnAwake: 0
     source: {fileID: 0}
   - name: BallBounce
     clip: {fileID: 8300000, guid: 3ac45564086f17a42ae3dafd9d7f838e, type: 3}
-    volume: 0.5
-
+    volume: 0.7
     pitch: 1
     loop: 0
     playOnAwake: 0
     source: {fileID: 0}
   - name: BallMiss
     clip: {fileID: 8300000, guid: 9ce1b46c038a9e14eae417ac47c5657c, type: 3}
-
     volume: 1
     pitch: 1
     loop: 0
@@ -1527,15 +1523,13 @@ MonoBehaviour:
     source: {fileID: 0}
   - name: EncounterWin
     clip: {fileID: 8300000, guid: 71774e24fc46fef48a8e47e783acccdb, type: 3}
-    volume: 0.7
-
+    volume: 1
     pitch: 1
     loop: 0
     playOnAwake: 0
     source: {fileID: 0}
-  - name: EncounterLost
+  - name: EncounterLoss
     clip: {fileID: 8300000, guid: 26daba786e989a5479b005aea96b1dff, type: 3}
-
     volume: 1
     pitch: 1
     loop: 0
@@ -1557,9 +1551,9 @@ MonoBehaviour:
     source: {fileID: 0}
   - name: MenuMusic
     clip: {fileID: 8300000, guid: 1cb108fcc048e5445ae4fb06e95c3598, type: 3}
-    volume: 0.568
+    volume: 0.2
     pitch: 1
-    loop: 1
+    loop: 0
     playOnAwake: 0
     source: {fileID: 0}
   - name: ButtonPress
@@ -1567,10 +1561,8 @@ MonoBehaviour:
     volume: 1
     pitch: 1
     loop: 0
-    playOnAwake: 1
+    playOnAwake: 0
     source: {fileID: 0}
-
-
 --- !u!4 &1103860373
 Transform:
   m_ObjectHideFlags: 0
@@ -3070,10 +3062,6 @@ PrefabInstance:
     - target: {fileID: 5631367369590396900, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
-      objectReference: {fileID: 0}
-    - target: {fileID: 5741972099742584614, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
-      propertyPath: m_text
-      value: 'Serves: '
       objectReference: {fileID: 0}
     - target: {fileID: 5741972099742584614, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
       propertyPath: m_text
