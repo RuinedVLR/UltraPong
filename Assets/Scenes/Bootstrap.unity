@@ -1461,18 +1461,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
   sounds:
   - name: FightScene1Music
-    clip: {fileID: 0}
-    volume: 1
+    clip: {fileID: 8300000, guid: f0bc57e4c18cbd543a8ef6dabaeca0f0, type: 3}
+    volume: 0.803
     pitch: 1
     loop: 1
-    playOnAwake: 1
+    playOnAwake: 0
     source: {fileID: 0}
   - name: BossScene1Music
-    clip: {fileID: 0}
-    volume: 1
+    clip: {fileID: 8300000, guid: 2b29fbdeaf729ec4a93e6efa306b05c6, type: 3}
+    volume: 0.808
     pitch: 1
     loop: 1
-    playOnAwake: 1
+    playOnAwake: 0
     source: {fileID: 0}
   - name: PaddleThwack
     clip: {fileID: 8300000, guid: 1baca875aeb9dc749a61e691006bd1c9, type: 3}
@@ -1489,11 +1489,11 @@ MonoBehaviour:
     playOnAwake: 0
     source: {fileID: 0}
   - name: MapMusic
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: 2b29fbdeaf729ec4a93e6efa306b05c6, type: 3}
     volume: 1
     pitch: 1
     loop: 1
-    playOnAwake: 1
+    playOnAwake: 0
     source: {fileID: 0}
   - name: BallBounce
     clip: {fileID: 8300000, guid: 2e9d073ac7d8df246a7300b14d534fce, type: 3}
