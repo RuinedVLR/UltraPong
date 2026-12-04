@@ -157,21 +157,26 @@ public class LoadingScreenManager : MonoBehaviour
             audioManager.PlayMusic("MapMusic");
             audioManager.StopMusic("FightScene1Music");
             audioManager.StopMusic("BossScene1Music");
+            audioManager.StopMusic("MenuMusic");
         }
         else if (sceneName == "Enemy1")
         {
             audioManager.PlayMusic("FightScene1Music");
             audioManager.StopMusic("MapMusic");
             audioManager.StopMusic("BossScene1Music");
+            audioManager.StopMusic("MenuMusic");
         }
         else if (sceneName == "Boss1")
         {
             audioManager.PlayMusic("BossScene1Music");
             audioManager.StopMusic("MapMusic");
             audioManager.StopMusic("FightScene1Music");
+            audioManager.StopMusic("MenuMusic");
         }
-        // Open: slides back out to the left, off-screen (same side it came in from).
-        yield return Wipe(coveredX, offScreenLeftX);
+
+
+            // Open: slides back out to the left, off-screen (same side it came in from).
+            yield return Wipe(coveredX, offScreenLeftX);
 
         SetVisible(false);
         activeRoutine = null;

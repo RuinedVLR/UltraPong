@@ -2,6 +2,8 @@ using System;
 using System.Collections;
 using System.Linq;
 using UnityEngine;
+using System.Collections.Generic;
+using Random = UnityEngine.Random;
 
 public class BallManager : MonoBehaviour
 {
@@ -64,7 +66,7 @@ public class BallManager : MonoBehaviour
         {
             Destroy(this);
         }
-
+        
         gameManager = GameManager.Instance;
         matchStart = FindFirstObjectByType<MatchStart>();
         audioManager = FindFirstObjectByType<AudioManager>();
@@ -73,6 +75,8 @@ public class BallManager : MonoBehaviour
             Debug.LogError("BallManager could not find a MatchStart in the scene.");
 
         speed = baseSpeed;
+
+        
     }
 
     void Update()
@@ -119,6 +123,11 @@ public class BallManager : MonoBehaviour
             pos.y += height * Mathf.Sin(t * Mathf.PI);
 
             ball.transform.position = pos;
+
+            if(Vector3.Distance(ball.transform.position, playerPoint[selectedPoint].position) <= 0.1f)
+            {
+                audioManager.PlaySFXRandomPitch("BallBounce", Random.Range(0.9f, 1.2f));
+            }
             yield return null;
         }
 
@@ -129,13 +138,16 @@ public class BallManager : MonoBehaviour
     {
         yield return ArcMove(ball.transform.position, enemyPoint[selectedPoint].position, arcHeight);
         KugoIdle.SetActive(true);
+        audioManager.PlaySFXRandomPitch("BallBounce", Random.Range(0.9f, 1.2f));
         foreach (GameObject kugoKeyFrame in kugoKeyFrames)
         {
             kugoKeyFrame.SetActive(false);
         }
+        
         selectedPoint = UnityEngine.Random.Range(0, screenPoint.Length);
         movingToPlayer = false;
         movingToScreen = true;
+        
 
         currentLeg = BallLeg.None;
         moveCoroutine = null;
@@ -168,7 +180,7 @@ public class BallManager : MonoBehaviour
             kugoKeyFrames[i].SetActive(i == selectedPoint);
             KugoIdle.SetActive(false);
         }
-
+        
         audioManager.PlaySFX("PaddleThwackEnemy");
         movingToEnemy = false;
         movingToScreen = false;
@@ -182,14 +194,14 @@ public class BallManager : MonoBehaviour
     private IEnumerator ScreenLeg()
     {
         yield return ArcMove(ball.transform.position, screenPoint[selectedPoint].position, arcHeight);
-
+        
         gameManager.lives -= 1;
         speed = baseSpeed;
         ball.transform.position = enemyPos.position;
         movingToEnemy = false;
         movingToPlayer = false;
         movingToScreen = false;
-
+        audioManager.PlaySFX("BallMiss");
         currentLeg = BallLeg.None;
         moveCoroutine = null;
 
