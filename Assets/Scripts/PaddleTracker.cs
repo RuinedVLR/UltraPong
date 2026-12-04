@@ -10,6 +10,7 @@ public class PaddleTracker : MonoBehaviour
     public GameObject ball;
     [SerializeField] private BallManager enemyProjectile;
     [SerializeField] private int baseScoreGain = 100;
+    private AudioManager audioManager;
     private bool isClickable;
     private bool isOnCooldown;
 
@@ -45,6 +46,7 @@ public class PaddleTracker : MonoBehaviour
         Cursor.visible = false;
 
         enemyProjectile = FindFirstObjectByType<BallManager>();
+        audioManager = FindFirstObjectByType<AudioManager>();
 
         baseRotation = transform.localRotation;
         previousMouseWorldPos = transform.position;
@@ -84,6 +86,7 @@ public class PaddleTracker : MonoBehaviour
         else if (isClickable == true && enemyProjectile.movingToScreen == true && Input.GetMouseButtonDown(0) && isOnCooldown == false)
         {
             // gets new random position on the table player side. the moving to enemy bool triggers the MoveTowardsEnemy method
+            audioManager.PlaySFX("PaddleThwack");
             enemyProjectile.selectedPoint = Random.Range(0, enemyProjectile.playerPoint.Length);
             Debug.Log("clicked");
             isClickable = false;

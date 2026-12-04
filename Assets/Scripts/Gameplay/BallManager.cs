@@ -6,6 +6,7 @@ using UnityEngine;
 public class BallManager : MonoBehaviour
 {
     public static BallManager Instance { get; private set; }
+    
 
     //collection of positions that will be randomly selected depending on which state the rally is in
     public Transform[] enemyPoint;
@@ -46,6 +47,8 @@ public class BallManager : MonoBehaviour
 
     private MatchStart matchStart;
 
+    private AudioManager audioManager;
+
     private enum BallLeg { None, Player, Enemy, Screen }
 
     private Coroutine moveCoroutine;
@@ -64,6 +67,7 @@ public class BallManager : MonoBehaviour
 
         gameManager = GameManager.Instance;
         matchStart = FindFirstObjectByType<MatchStart>();
+        audioManager = FindFirstObjectByType<AudioManager>();
 
         if (matchStart == null)
             Debug.LogError("BallManager could not find a MatchStart in the scene.");
@@ -165,6 +169,7 @@ public class BallManager : MonoBehaviour
             KugoIdle.SetActive(false);
         }
 
+        audioManager.PlaySFX("PaddleThwackEnemy");
         movingToEnemy = false;
         movingToScreen = false;
         movingToPlayer = true;

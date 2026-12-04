@@ -29,6 +29,8 @@ public class GameManager : MonoBehaviour
 
     private bool isBossBattle;
 
+    private AudioManager audioManager;
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -39,6 +41,10 @@ public class GameManager : MonoBehaviour
 
         Instance = this;
         DontDestroyOnLoad(gameObject);
+    }
+    private void Start()
+    {
+        audioManager = FindFirstObjectByType<AudioManager>();
     }
 
     private void OnEnable()
@@ -102,6 +108,8 @@ public class GameManager : MonoBehaviour
             SaveManager.Instance.DeleteSave();
 
         LoadScene(mapSceneName);
+        audioManager.PlaySFX("MapOpen");
+        audioManager.PlayMusic("MapMusic");
     }
 
     private static void LoadScene(string sceneName)

@@ -1471,7 +1471,7 @@ MonoBehaviour:
     playOnAwake: 1
     source: {fileID: 0}
   - name: PaddleThwack
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: 1baca875aeb9dc749a61e691006bd1c9, type: 3}
     volume: 1
     pitch: 1
     loop: 0
@@ -1492,14 +1492,14 @@ MonoBehaviour:
     playOnAwake: 1
     source: {fileID: 0}
   - name: BallBounce
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: 2e9d073ac7d8df246a7300b14d534fce, type: 3}
     volume: 1
     pitch: 1
     loop: 0
     playOnAwake: 0
     source: {fileID: 0}
   - name: BallMiss
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: 9ce1b46c038a9e14eae417ac47c5657c, type: 3}
     volume: 1
     pitch: 1
     loop: 0
@@ -1514,6 +1514,20 @@ MonoBehaviour:
     source: {fileID: 0}
   - name: EncounterLost
     clip: {fileID: 0}
+    volume: 1
+    pitch: 1
+    loop: 0
+    playOnAwake: 0
+    source: {fileID: 0}
+  - name: PaddleThwackEnemy
+    clip: {fileID: 8300000, guid: dd321fed4b7e9eb438b855deca135018, type: 3}
+    volume: 1
+    pitch: 1
+    loop: 0
+    playOnAwake: 0
+    source: {fileID: 0}
+  - name: MapOpen
+    clip: {fileID: 8300000, guid: 490bcca57c96d5a47b3411716c2564ba, type: 3}
     volume: 1
     pitch: 1
     loop: 0

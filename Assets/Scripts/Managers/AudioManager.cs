@@ -64,7 +64,7 @@ public class AudioManager : MonoBehaviour
     }
 
 
-    public void PlayMusic()
+    public void PlayMusic(string name)
     {
         SoundClass s = Array.Find(sounds, sound => sound.name == name);
 
@@ -77,7 +77,7 @@ public class AudioManager : MonoBehaviour
         s.source.Play();
     }
 
-    public void StopMusic()
+    public void StopMusic(string name)
     {
         SoundClass s = Array.Find(sounds, sound => sound.name == name);
 
