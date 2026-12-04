@@ -1372,6 +1372,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 1103860372}
+        m_TargetAssemblyTypeName: AudioManager, Assembly-CSharp
+        m_MethodName: PlaySFX
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: ButtonPress
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &973381505
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1506,8 +1518,8 @@ MonoBehaviour:
     playOnAwake: 0
     source: {fileID: 0}
   - name: EncounterWin
-    clip: {fileID: 0}
-    volume: 1
+    clip: {fileID: 8300000, guid: 71774e24fc46fef48a8e47e783acccdb, type: 3}
+    volume: 0.7
     pitch: 1
     loop: 0
     playOnAwake: 0
@@ -1539,6 +1551,13 @@ MonoBehaviour:
     pitch: 1
     loop: 1
     playOnAwake: 0
+    source: {fileID: 0}
+  - name: ButtonPress
+    clip: {fileID: 8300000, guid: 98019385286c72946913331e89a37c0c, type: 3}
+    volume: 1
+    pitch: 1
+    loop: 0
+    playOnAwake: 1
     source: {fileID: 0}
 --- !u!4 &1103860373
 Transform:
@@ -1697,6 +1716,18 @@ MonoBehaviour:
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1103860372}
+        m_TargetAssemblyTypeName: AudioManager, Assembly-CSharp
+        m_MethodName: PlaySFX
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: ButtonPress
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &1159655161
@@ -2508,10 +2539,74 @@ PrefabInstance:
       propertyPath: rallyScoreText
       value: 
       objectReference: {fileID: 2007923515}
+    - target: {fileID: 577488438486956810, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 577488438486956810, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 577488438486956810, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 1103860372}
+    - target: {fileID: 577488438486956810, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 577488438486956810, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: PlaySFX
+      objectReference: {fileID: 0}
+    - target: {fileID: 577488438486956810, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: AudioManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 577488438486956810, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_StringArgument
+      value: ButtonPress
+      objectReference: {fileID: 0}
+    - target: {fileID: 577488438486956810, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 1161688908028674384, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1161688908028674384, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 1161688908028674384, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1994471375}
+    - target: {fileID: 1161688908028674384, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 1103860372}
+    - target: {fileID: 1161688908028674384, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1161688908028674384, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: PlaySFX
+      objectReference: {fileID: 0}
+    - target: {fileID: 1161688908028674384, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: AudioManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 1161688908028674384, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_StringArgument
+      value: ButtonPress
+      objectReference: {fileID: 0}
+    - target: {fileID: 1161688908028674384, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 1261340143722625866, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -2617,16 +2712,48 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2662050401074351032, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2662050401074351032, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2662050401074351032, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1073130439}
+    - target: {fileID: 2662050401074351032, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 1103860372}
+    - target: {fileID: 2662050401074351032, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 2662050401074351032, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: ContinueGame
       objectReference: {fileID: 0}
     - target: {fileID: 2662050401074351032, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: PlaySFX
+      objectReference: {fileID: 0}
+    - target: {fileID: 2662050401074351032, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: UIManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 2662050401074351032, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: AudioManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 2662050401074351032, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_StringArgument
+      value: ButtonPress
+      objectReference: {fileID: 0}
+    - target: {fileID: 2662050401074351032, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 2679706597721423050, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
       propertyPath: m_IsActive
@@ -2660,6 +2787,38 @@ PrefabInstance:
       propertyPath: m_text
       value: You are the Champion!
       objectReference: {fileID: 0}
+    - target: {fileID: 3584146392053896761, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3584146392053896761, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3584146392053896761, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 1103860372}
+    - target: {fileID: 3584146392053896761, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3584146392053896761, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: PlaySFX
+      objectReference: {fileID: 0}
+    - target: {fileID: 3584146392053896761, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: AudioManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 3584146392053896761, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_StringArgument
+      value: ButtonPress
+      objectReference: {fileID: 0}
+    - target: {fileID: 3584146392053896761, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 3905719958660027245, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -2680,6 +2839,38 @@ PrefabInstance:
       propertyPath: m_enableAutoSizing
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4310653484037369246, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4310653484037369246, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4310653484037369246, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 1103860372}
+    - target: {fileID: 4310653484037369246, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4310653484037369246, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: PlaySFX
+      objectReference: {fileID: 0}
+    - target: {fileID: 4310653484037369246, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: AudioManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 4310653484037369246, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_StringArgument
+      value: ButtonPress
+      objectReference: {fileID: 0}
+    - target: {fileID: 4310653484037369246, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 4743686034881902051, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
       propertyPath: m_fontSize
       value: 52
@@ -2695,6 +2886,38 @@ PrefabInstance:
     - target: {fileID: 4743686034881902051, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
       propertyPath: m_VerticalAlignment
       value: 512
+      objectReference: {fileID: 0}
+    - target: {fileID: 4802932658481817537, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4802932658481817537, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4802932658481817537, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 1103860372}
+    - target: {fileID: 4802932658481817537, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4802932658481817537, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: PlaySFX
+      objectReference: {fileID: 0}
+    - target: {fileID: 4802932658481817537, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: AudioManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 4802932658481817537, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_StringArgument
+      value: ButtonPress
+      objectReference: {fileID: 0}
+    - target: {fileID: 4802932658481817537, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 5133705514390990939, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
       propertyPath: m_IsActive
@@ -2716,6 +2939,38 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -178
       objectReference: {fileID: 0}
+    - target: {fileID: 5631367369590396900, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5631367369590396900, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5631367369590396900, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 1103860372}
+    - target: {fileID: 5631367369590396900, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5631367369590396900, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: PlaySFX
+      objectReference: {fileID: 0}
+    - target: {fileID: 5631367369590396900, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: AudioManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 5631367369590396900, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_StringArgument
+      value: ButtonPress
+      objectReference: {fileID: 0}
+    - target: {fileID: 5631367369590396900, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 5741972099742584614, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
       propertyPath: m_text
       value: 'Serves: '
@@ -2731,6 +2986,38 @@ PrefabInstance:
     - target: {fileID: 5741972099742584614, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
       propertyPath: m_enableAutoSizing
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6001680501341840276, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6001680501341840276, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6001680501341840276, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 1103860372}
+    - target: {fileID: 6001680501341840276, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6001680501341840276, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: PlaySFX
+      objectReference: {fileID: 0}
+    - target: {fileID: 6001680501341840276, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: AudioManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6001680501341840276, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_StringArgument
+      value: ButtonPress
+      objectReference: {fileID: 0}
+    - target: {fileID: 6001680501341840276, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 6346652144753940260, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
       propertyPath: m_SizeDelta.x
@@ -2756,6 +3043,70 @@ PrefabInstance:
       propertyPath: m_hasFontAssetChanged
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6742987426717921435, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6742987426717921435, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6742987426717921435, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 1103860372}
+    - target: {fileID: 6742987426717921435, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6742987426717921435, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: PlaySFX
+      objectReference: {fileID: 0}
+    - target: {fileID: 6742987426717921435, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: AudioManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6742987426717921435, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_StringArgument
+      value: ButtonPress
+      objectReference: {fileID: 0}
+    - target: {fileID: 6742987426717921435, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 6900071211613962157, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6900071211613962157, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6900071211613962157, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 1103860372}
+    - target: {fileID: 6900071211613962157, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6900071211613962157, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: PlaySFX
+      objectReference: {fileID: 0}
+    - target: {fileID: 6900071211613962157, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: AudioManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6900071211613962157, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_StringArgument
+      value: ButtonPress
+      objectReference: {fileID: 0}
+    - target: {fileID: 6900071211613962157, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 6953022449848503500, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
       propertyPath: m_SizeDelta.x
       value: 377.4177
@@ -2773,12 +3124,76 @@ PrefabInstance:
       value: -47.177246
       objectReference: {fileID: 0}
     - target: {fileID: 7525262111475356584, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7525262111475356584, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7525262111475356584, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1994471375}
+    - target: {fileID: 7525262111475356584, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 1103860372}
+    - target: {fileID: 7525262111475356584, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7525262111475356584, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: PlaySFX
+      objectReference: {fileID: 0}
+    - target: {fileID: 7525262111475356584, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: AudioManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 7525262111475356584, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_StringArgument
+      value: ButtonPress
+      objectReference: {fileID: 0}
+    - target: {fileID: 7525262111475356584, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 7700156445646985333, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7834036291371388368, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7834036291371388368, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7834036291371388368, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 1103860372}
+    - target: {fileID: 7834036291371388368, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7834036291371388368, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: PlaySFX
+      objectReference: {fileID: 0}
+    - target: {fileID: 7834036291371388368, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: AudioManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 7834036291371388368, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_StringArgument
+      value: ButtonPress
+      objectReference: {fileID: 0}
+    - target: {fileID: 7834036291371388368, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 8246384507631762066, guid: 5338a0f2e5120744c8f14d476c40a1c6, type: 3}
       propertyPath: m_SizeDelta.x
