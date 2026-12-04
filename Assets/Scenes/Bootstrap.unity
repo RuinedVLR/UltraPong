@@ -1462,14 +1462,14 @@ MonoBehaviour:
   sounds:
   - name: FightScene1Music
     clip: {fileID: 8300000, guid: f0bc57e4c18cbd543a8ef6dabaeca0f0, type: 3}
-    volume: 0.803
+    volume: 0.202
     pitch: 1
     loop: 1
     playOnAwake: 0
     source: {fileID: 0}
   - name: BossScene1Music
-    clip: {fileID: 8300000, guid: 2b29fbdeaf729ec4a93e6efa306b05c6, type: 3}
-    volume: 0.808
+    clip: {fileID: 8300000, guid: 462202255ca5cce4f87ac89dc43ee9ea, type: 3}
+    volume: 0.202
     pitch: 1
     loop: 1
     playOnAwake: 0

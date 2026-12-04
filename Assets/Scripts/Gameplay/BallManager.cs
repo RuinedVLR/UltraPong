@@ -2,6 +2,8 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using System.Collections.Generic;
+using Random = UnityEngine.Random;
 
 public class BallManager : MonoBehaviour
 {
@@ -58,7 +60,7 @@ public class BallManager : MonoBehaviour
         {
             Destroy(this);
         }
-
+        
         gameManager = GameManager.Instance;
         matchStart = FindFirstObjectByType<MatchStart>();
         audioManager = FindFirstObjectByType<AudioManager>();
@@ -67,6 +69,8 @@ public class BallManager : MonoBehaviour
             Debug.LogError("BallManager could not find a MatchStart in the scene.");
 
         speed = baseSpeed;
+
+        
     }
 
     public void OnRallyStart()
@@ -93,6 +97,7 @@ public class BallManager : MonoBehaviour
         if (ballPrefab == null)
         {
             Debug.LogWarning("BallManager: extra ball upgrade is active but no ballPrefab is assigned.");
+
             yield break;
         }
 
@@ -103,6 +108,7 @@ public class BallManager : MonoBehaviour
         extraBall.BeginServe();
 
         extraBallRoutine = null;
+
 
     }
 
@@ -231,6 +237,7 @@ public class BallManager : MonoBehaviour
         gameManager.serves -= 1;
         speed = baseSpeed;
         ball.transform.position = enemyPos.position;
+
 
         StartCoroutine(EndOfRallyRoutine());
     }

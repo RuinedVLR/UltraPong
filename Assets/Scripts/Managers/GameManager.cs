@@ -121,10 +121,10 @@ public class GameManager : MonoBehaviour
 
         if (SaveManager.Instance != null)
             SaveManager.Instance.DeleteSave();
-
+        audioManager.StopMusic("BossScene1Music");
+        audioManager.StopMusic("MapMusic");
+        audioManager.StopMusic("FightScene1Music");
         LoadScene(mapSceneName);
-        audioManager.PlaySFX("MapOpen");
-        audioManager.PlayMusic("MapMusic");
     }
 
     private static void LoadScene(string sceneName)

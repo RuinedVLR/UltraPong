@@ -9,9 +9,12 @@ using UnityEngine.SceneManagement;
 public class Bootstrap : MonoBehaviour
 {
     [SerializeField] private string mainMenuSceneName = "MainMenu";
+    private AudioManager audiomanager;
 
     private void Start()
     {
+        audiomanager = FindAnyObjectByType<AudioManager>();
         SceneManager.LoadScene(mainMenuSceneName);
+        audiomanager.PlayMusic("MenuMusic");
     }
 }
