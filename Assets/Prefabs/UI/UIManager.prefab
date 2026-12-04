@@ -5457,7 +5457,7 @@ MonoBehaviour:
     m_HighlightedSprite: {fileID: -2032417314, guid: 45f40fcec7f19894897afdeefb2ec20b, type: 3}
     m_PressedSprite: {fileID: 454935914, guid: 45f40fcec7f19894897afdeefb2ec20b, type: 3}
     m_SelectedSprite: {fileID: 0}
-    m_DisabledSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: -166259386, guid: 3ac084707243a3d4b84cd563836e3df0, type: 3}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
     m_HighlightedTrigger: Highlighted

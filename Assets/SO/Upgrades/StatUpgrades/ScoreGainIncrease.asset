@@ -14,8 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
   UpgradeName: Score Upgrade
   Description: Increases amount of score gained when ball goes over the net.
-  Icon: {fileID: 0}
+  Icon: {fileID: 2012018982, guid: 3ac084707243a3d4b84cd563836e3df0, type: 3}
   Rarity: 4
   Weight: 100
+  IsUnique: 0
   Effects:
   - {fileID: 11400000, guid: 2a89e4cdeedb4874184c3d1ca47d5d0f, type: 2}

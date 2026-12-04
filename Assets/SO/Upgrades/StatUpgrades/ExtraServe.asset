@@ -14,8 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
   UpgradeName: That Didn't Count!
   Description: Have an extra serve during battles.
-  Icon: {fileID: 0}
+  Icon: {fileID: -410851486, guid: 3ac084707243a3d4b84cd563836e3df0, type: 3}
   Rarity: 3
   Weight: 100
+  IsUnique: 0
   Effects:
   - {fileID: 11400000, guid: ee78327e471b08843b6f89f75de8e4c9, type: 2}
