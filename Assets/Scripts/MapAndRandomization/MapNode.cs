@@ -1,4 +1,5 @@
 using System.Collections;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
@@ -22,6 +23,8 @@ namespace Map
         [SerializeField] private Image nodeSprite;
         private bool subscribedToManager;
 
+        private AudioManager audioManager;
+
         private void OnEnable()
         {
             TrySubscribeAndRefresh();
@@ -34,6 +37,10 @@ namespace Map
             subscribedToManager = false;
         }
 
+        private void Start()
+        {
+            audioManager = FindAnyObjectByType<AudioManager>();
+        }
         private void TrySubscribeAndRefresh()
         {
             if (MapManager.Instance == null)
@@ -75,6 +82,7 @@ namespace Map
                 return;
             }
 
+            audioManager.PlaySFX("MapSelect");
             LoadRandomScene();
             UpdateAvailabilityIndicator();
         }

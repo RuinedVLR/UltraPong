@@ -24,6 +24,7 @@ public class ButtonConnection : MonoBehaviour
 
     private void OnButtonClick()
     {
+
         MapManager.Instance.ReturnToMap("Test_MapRandomization");
     }
 }

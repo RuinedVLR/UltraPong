@@ -6,6 +6,11 @@ public class MatchStart : MonoBehaviour
 {
     [SerializeField] private string countTextName = "CountdownText";
 
+    [Header("Ready Banner Timing")]
+    [SerializeField] private float fillInDuration = 0.3f;
+    [SerializeField] private float holdDuration = 2f;
+    [SerializeField] private float fillOutDuration = 0.3f;
+
     private BallManager enemyProjectile;
     private TextMeshProUGUI countText;
     public float countFloat = 4f;
@@ -44,6 +49,9 @@ public class MatchStart : MonoBehaviour
 
     public IEnumerator WaitForStart()
     {
+        if (UIManager.Instance != null)
+            yield return StartCoroutine(UIManager.Instance.PlayReadyBanner(fillInDuration, holdDuration, fillOutDuration));
+
         if (countText == null)
             yield break;
 

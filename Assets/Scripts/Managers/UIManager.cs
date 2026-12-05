@@ -29,6 +29,11 @@ public class UIManager : MonoBehaviour
     [SerializeField] private GameObject winCanvas;
     [SerializeField] private UpgradePanel upgradePanel;
 
+    [Header("Ready Banner")]
+    [Tooltip("Image component on the Ready_Banner object. Must have Image Type set to Filled (Horizontal, Origin = Left).")]
+    [SerializeField] private Image readyBannerFill;
+    [SerializeField] private GameObject readyBannerObject;
+
     [Header("Run Results (after defeating a boss)")]
     [SerializeField] private GameObject runResultsCanvas;
     //[SerializeField] private TextMeshProUGUI runResultsScoreText;
@@ -38,6 +43,7 @@ public class UIManager : MonoBehaviour
     [SerializeField] private TutorialPanel tutorialPanel;
 
     private GameManager gameManager;
+    private AudioManager audioManager;
 
     private Coroutine scoreAnimCoroutine;
     private Coroutine rallyScoreAnimCoroutine;
@@ -70,12 +76,13 @@ public class UIManager : MonoBehaviour
     private void Start()
     {
         HandleSceneLoaded(SceneManager.GetActiveScene(), LoadSceneMode.Single);
+        audioManager = FindFirstObjectByType<AudioManager>();
     }
 
     private void Update()
     {
         if (gameManager != null && livesText != null)
-            livesText.text = "Serves: " + gameManager.lives;
+            livesText.text = "Serves: " + gameManager.serves;
 
         if (Keyboard.current == null)
             return;
@@ -314,11 +321,16 @@ public class UIManager : MonoBehaviour
 
     private void StartNewGameAfterTutorial()
     {
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.currentLevelIndex = 0;
+            GameManager.Instance.score = 0;
+        }
+
         if (LoadingScreenManager.Instance != null)
             LoadingScreenManager.Instance.LoadScene(mapSceneName);
         else
             SceneManager.LoadScene(mapSceneName);
-
         SaveManager.Instance.Save();
     }
 
@@ -326,6 +338,7 @@ public class UIManager : MonoBehaviour
     {
         if (SaveManager.Instance != null && SaveManager.Instance.HasSave)
             SaveManager.Instance.ContinueGame(mapSceneName);
+
     }
 
     public void QuitGame()
@@ -392,6 +405,51 @@ public class UIManager : MonoBehaviour
     private string FormatMultiplier(float value)
     {
         return $"x{value:0.00}";
+    }
+    #endregion
+
+    #region Ready Banner
+    public IEnumerator PlayReadyBanner(float fillInDuration, float holdDuration, float fillOutDuration)
+    {
+        if (readyBannerFill == null)
+        {
+            Debug.LogWarning("UIManager: readyBannerFill is not assigned, skipping Ready banner.");
+            yield break;
+        }
+
+        if (readyBannerObject == null)
+            Debug.LogWarning("UIManager: readyBannerObject is not assigned; banner may stay hidden.");
+
+        if (hudCanvas != null && !hudCanvas.gameObject.activeInHierarchy)
+            Debug.LogWarning("UIManager: HUD canvas is inactive, so the Ready banner won't be visible.");
+
+        if (readyBannerObject != null)
+            readyBannerObject.SetActive(true);
+
+        readyBannerFill.fillAmount = 0f;
+
+        float elapsed = 0f;
+        while (elapsed < fillInDuration)
+        {
+            elapsed += Time.deltaTime;
+            readyBannerFill.fillAmount = Mathf.Clamp01(elapsed / fillInDuration);
+            yield return null;
+        }
+        readyBannerFill.fillAmount = 1f;
+
+        yield return new WaitForSeconds(holdDuration);
+
+        elapsed = 0f;
+        while (elapsed < fillOutDuration)
+        {
+            elapsed += Time.deltaTime;
+            readyBannerFill.fillAmount = 1f - Mathf.Clamp01(elapsed / fillOutDuration);
+            yield return null;
+        }
+        readyBannerFill.fillAmount = 0f;
+
+        if (readyBannerObject != null)
+            readyBannerObject.SetActive(false);
     }
     #endregion
 }

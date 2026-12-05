@@ -12,10 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: db95f87939d81654a8455d17aea45722, type: 3}
   m_Name: BigPaddle
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
-  UpgradeName: Big Paddle
+  UpgradeName: Bigger Paddle
   Description: Make your paddle bigger so it's easier to hit the ball!
-  Icon: {fileID: 0}
+  Icon: {fileID: -270373608, guid: 3ac084707243a3d4b84cd563836e3df0, type: 3}
   Rarity: 2
   Weight: 100
+  IsUnique: 0
   Effects:
   - {fileID: 11400000, guid: 011c6eea7836ee049b30333cc995bdd7, type: 2}
