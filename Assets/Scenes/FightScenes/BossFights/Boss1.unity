@@ -467,6 +467,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MatchStart
   countTextName: CountdownText
+  fillInDuration: 0.1
+  holdDuration: 2
+  fillOutDuration: 0.1
   countFloat: 4
 --- !u!4 &156014261
 Transform:
@@ -3543,6 +3546,10 @@ PrefabInstance:
     - target: {fileID: 4009794514935050990, guid: 547c4c11e049859448e1b9ed991ca6d3, type: 3}
       propertyPath: m_Name
       value: Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 4009794514935050990, guid: 547c4c11e049859448e1b9ed991ca6d3, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

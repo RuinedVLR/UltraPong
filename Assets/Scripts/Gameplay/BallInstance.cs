@@ -80,13 +80,12 @@ public class BallInstance : MonoBehaviour
         };
     }
 
-    private IEnumerator ArcMove(Vector3 from, Vector3 to, float height, float fixedDuration = -1f)
+    private IEnumerator ArcMove(Vector3 from, Vector3 to, float height, float fixedDuration = -1f, bool bounceOnArrival = false)
     {
         float distance = Vector3.Distance(from, to);
         float duration = fixedDuration > 0f
             ? fixedDuration * Mathf.Max(manager.baseSpeed, 0.01f) / Mathf.Max(speed, 0.01f)
             : distance / Mathf.Max(speed, 0.01f);
-
 
         float elapsed = 0f;
 
@@ -100,13 +99,18 @@ public class BallInstance : MonoBehaviour
 
             transform.position = pos;
 
-            if (Vector3.Distance(manager.ball.transform.position, manager.playerPoint[selectedPoint].position) <= 0.1f)
-                manager.audioManager.PlaySFXRandomPitch("BallBounce", UnityEngine.Random.Range(0.9f, 1.2f));
-
             yield return null;
         }
 
         transform.position = to;
+
+        if (bounceOnArrival)
+            PlayBounceSound();
+    }
+
+    private void PlayBounceSound()
+    {
+        manager.audioManager.PlaySFXRandomPitch("BallBounce", UnityEngine.Random.Range(0.9f, 1.2f));
     }
 
     private IEnumerator PlayerLeg()
@@ -115,8 +119,7 @@ public class BallInstance : MonoBehaviour
 
         manager.ShowKugoIdle(this);
 
-        manager.audioManager.PlaySFXRandomPitch("BallBounce", UnityEngine.Random.Range(0.9f, 1.2f));
-
+        PlayBounceSound();
 
         selectedPoint = UnityEngine.Random.Range(0, manager.screenPoint.Length);
         movingToPlayer = false;
@@ -129,7 +132,7 @@ public class BallInstance : MonoBehaviour
     private IEnumerator EnemyLeg()
     {
 
-        yield return ArcMove(transform.position, manager.playerPoint[selectedPoint].position, manager.arcHeight);
+        yield return ArcMove(transform.position, manager.playerPoint[selectedPoint].position, manager.arcHeight, bounceOnArrival: true);
 
         Vector3 returnPoint = selectedPoint < manager.enemyScreenPoint.Length
             ? manager.enemyScreenPoint[selectedPoint].position

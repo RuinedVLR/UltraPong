@@ -242,7 +242,6 @@ public class GameManager : MonoBehaviour
     // Called by the normal Win panel's "Continue" button
     public void OnWinContinue()
     {
-        
         UIManager.Instance.HideWinScreen();
         UIManager.Instance.ShowUpgradeSelection();
     }

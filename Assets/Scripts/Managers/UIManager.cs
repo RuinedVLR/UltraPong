@@ -412,7 +412,16 @@ public class UIManager : MonoBehaviour
     public IEnumerator PlayReadyBanner(float fillInDuration, float holdDuration, float fillOutDuration)
     {
         if (readyBannerFill == null)
+        {
+            Debug.LogWarning("UIManager: readyBannerFill is not assigned, skipping Ready banner.");
             yield break;
+        }
+
+        if (readyBannerObject == null)
+            Debug.LogWarning("UIManager: readyBannerObject is not assigned; banner may stay hidden.");
+
+        if (hudCanvas != null && !hudCanvas.gameObject.activeInHierarchy)
+            Debug.LogWarning("UIManager: HUD canvas is inactive, so the Ready banner won't be visible.");
 
         if (readyBannerObject != null)
             readyBannerObject.SetActive(true);

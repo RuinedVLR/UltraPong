@@ -60,7 +60,7 @@ public class AudioManager : MonoBehaviour
             return;
         }
         s.source.pitch = pitch;
-        s.source.Play();
+        s.source.PlayOneShot(s.clip);
     }
 
 

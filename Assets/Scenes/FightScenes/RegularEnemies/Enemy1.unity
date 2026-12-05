@@ -316,9 +316,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MatchStart
   countTextName: CountdownText
-  fillInDuration: 0.3
+  fillInDuration: 0.1
   holdDuration: 2
-  fillOutDuration: 0.3
+  fillOutDuration: 0.1
   countFloat: 4
 --- !u!4 &156014261
 Transform:
@@ -2287,7 +2287,7 @@ MonoBehaviour:
   baseSpeed: 1
   arcHeight: 0.2
   enemyLegDuration: 1
-
+  audioManager: {fileID: 0}
 --- !u!4 &1492489502
 Transform:
   m_ObjectHideFlags: 0
@@ -3560,5 +3560,3 @@ SceneRoots:
   - {fileID: 427469931}
   - {fileID: 1982799242}
   - {fileID: 333782046}
-
-
